@@ -1,11 +1,36 @@
+# Entorno y secretos
 .env
 .env.*
 !.env.example
-**/__pycache__/
+*.pem
+*.key
+
+# Python
+__pycache__/
 *.py[cod]
 .venv/
+venv/
 .pytest_cache/
 .ruff_cache/
-node_modules/
+.mypy_cache/
+.coverage
+htmlcov/
 dist/
+build/
+*.egg-info/
+
+# Node
+node_modules/
+frontend/dist/
+frontend/coverage/
 *.tsbuildinfo
+
+# Herramientas y sistema
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Datos locales
+*.sqlite3
+*.db

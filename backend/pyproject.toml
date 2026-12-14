@@ -1,18 +1,47 @@
 [project]
 name = "educentral-api"
 version = "0.1.0"
-requires-python = ">=3.12,<3.13"
+description = "API de EduCentral, plataforma de gestión educativa"
+readme = "README.md"
+requires-python = ">=3.12"
 dependencies = [
-    "alembic>=1.16,<2",
-    "fastapi>=0.116,<1",
-    "psycopg[binary]>=3.2,<4",
-    "sqlalchemy>=2.0,<2.1",
-    "uvicorn>=0.35,<1",
+    "alembic>=1.18,<2.0",
+    "fastapi>=0.115,<1.0",
+    "psycopg[binary]>=3.2,<4.0",
+    "pydantic>=2.12,<3.0",
+    "pydantic-settings>=2.12,<3.0",
+    "sqlalchemy>=2.0,<3.0",
+    "uvicorn[standard]>=0.40,<1.0",
 ]
 
 [dependency-groups]
-dev = ["httpx>=0.28,<0.29", "pytest>=8,<10", "ruff>=0.12,<1"]
+dev = [
+    "httpx2>=2.18,<3.0",
+    "pytest>=8.4,<9.0",
+    "ruff>=0.14,<1.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/educentral"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]
+addopts = "-q"
+pythonpath = ["src"]

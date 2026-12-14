@@ -1,3 +1,5 @@
+name: educentral
+
 services:
   db:
     image: postgres:16-bookworm
@@ -16,14 +18,12 @@ services:
   api:
     build: ./backend
     environment:
-      PGHOST: db
-      PGDATABASE: educentral
-      PGUSER: educentral
-      PGPASSWORD: ${POSTGRES_PASSWORD:?Configura POSTGRES_PASSWORD en .env}
+      APP_ENV: ${APP_ENV:-local}
+      DATABASE_URL: postgresql+psycopg://educentral:${POSTGRES_PASSWORD:?Configura POSTGRES_PASSWORD en .env}@db:5432/educentral
     depends_on:
       db:
         condition: service_healthy
-    command: ["sh", "-ec", "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+    command: ["sh", "-ec", "alembic upgrade head && exec uvicorn educentral.main:app --host 0.0.0.0 --port 8000"]
     ports:
       - "127.0.0.1:8000:8000"
     healthcheck:

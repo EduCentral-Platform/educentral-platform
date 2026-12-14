@@ -1,61 +1,171 @@
-# educentral-platform
-EduCentral OS | Plataforma SaaS de gestión educativa e inteligencia operativa que centraliza procesos académicos y administrativos, automatiza tareas y facilita la toma de decisiones basada en datos, optimizando tiempos y costos institucionales.
+# EduCentral · Plataforma
 
-## Entorno de desarrollo
+Monorepo del MVP de **EduCentral**, plataforma web de gestión educativa e inteligencia operativa para instituciones educativas. Este repositorio contiene el código; la documentación funcional, técnica y de arranque vive en el portal Docusaurus del proyecto.
 
-Se necesitan Git, un motor Docker en ejecución y Docker Compose v2 con soporte para `--wait`. Desde la raíz de un clon nuevo, copia la configuración de ejemplo.
+## Para qué sirve este repositorio
 
-```sh
+Este repo **no es todavía el producto terminado**: es la base ejecutable sobre la que se van a construir todas las historias del MVP. Su función es convertir las decisiones de arranque (**HT-000 / EDU-8**) en reglas que la computadora sí puede verificar, para que ningún integrante tenga que decidir por su cuenta cómo formatear, qué versión usar o cómo probar su cambio.
+
+Sin esta base, cada persona trabajaría con una configuración distinta y los errores aparecerían al integrar. Con ella:
+
+| Pieza                               | Para qué sirve                                                                               | Qué evita si no existiera                                 |
+| ----------------------------------- | -------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| `backend/` (FastAPI)                | Recibe las peticiones, aplica reglas de negocio y devuelve JSON según el contrato `/api/v1`. | Lógica mezclada en la interfaz y contratos improvisados.  |
+| `frontend/` (React + Vite)          | Muestra la SPA, pide datos a la API y valida formularios antes de enviarlos.                 | Pantallas que no coinciden con el backend.                |
+| PostgreSQL local (`compose.yaml`)   | Guarda los datos reales del desarrollo con la misma tecnología que la nube.                  | «En mi máquina sí funciona» y sorpresas al desplegar.     |
+| `uv.lock` / `package-lock.json`     | Fijan las versiones exactas de Python y Node para todo el equipo y para CI.                  | Dependencias distintas por persona y builds irrepetibles. |
+| Ruff, ESLint y Prettier             | Revisan estilo, errores comunes y formato de forma automática.                               | Revisiones lentas discutiendo formato en cada PR.         |
+| `pytest` y Vitest                   | Demuestran que el comportamiento esperado sigue funcionando después de cada cambio.          | Regresiones silenciosas al integrar módulos.              |
+| `.github/workflows/ci.yml`          | Ejecuta lint, formato, pruebas y build en cada PR y bloquea el merge si algo falla.          | Código que solo se probó en la máquina de su autor.       |
+| `.env.example`                      | Muestra qué variables necesita la aplicación, sin ningún secreto real.                       | Secretos subidos a Git o configuración desconocida.       |
+| `.editorconfig` y `CONTRIBUTING.md` | Dejan por escrito indentación, ramas, commits, DoR/DoD y reglas de revisión.                 | Cada integrante con un estilo y un flujo distinto.        |
+
+En síntesis: el repo responde en segundos a tres preguntas —**¿cómo se ejecuta?**, **¿cómo se formatea?** y **¿cómo sé que no rompí nada?**— sin depender de preguntarle a otra persona.
+
+## Cómo integra las piezas entre sí
+
+```mermaid
+flowchart LR
+    U[Usuario en el navegador] --> FE[Frontend React + Vite<br/>TanStack Query · RHF + Zod · Recharts]
+    FE -->|"/api/v1 · JSON snake_case"| API[Backend FastAPI<br/>routers → servicios → dominio]
+    API --> REPO[Repositorios SQLAlchemy]
+    REPO --> DB[(PostgreSQL OLTP 3FN<br/>RLS + institución derivada de la sesión)]
+    API --> OA[OpenAPI / Swagger<br/>/docs]
+    API --> IA[Asistente IA<br/>OpenRouter]
+    DB -->|migraciones| AL[Alembic]
+```
+
+El flujo de un cambio real será siempre el mismo:
+
+1. La pantalla (frontend) recoge y valida los datos con React Hook Form + Zod.
+2. TanStack Query llama a la API; en desarrollo, Vite redirige `/api` al backend automáticamente.
+3. Un router de FastAPI valida la entrada con Pydantic y deriva la institución de la sesión, nunca del navegador.
+4. La regla de negocio vive en los servicios/dominio (puede probarse sin HTTP) y persiste vía SQLAlchemy en PostgreSQL.
+5. Alembic versiona cada cambio de esquema; RLS y las claves compuestas impiden cruces entre instituciones.
+6. El contrato queda visible en Swagger (`/docs`) y el frontend puede generar tipos desde OpenAPI.
+7. Antes del merge, GitHub Actions corre Ruff, ESLint, Prettier, pytest, Vitest y el build.
+
+## Cómo facilita las demás tareas del sprint
+
+La base deja **camino libre** para el resto del trabajo, porque cada historia nueva hereda estructura, comandos y controles en lugar de crearlos desde cero:
+
+| Tarea siguiente                         | Qué aporta esta base                                                                                           |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Autenticación y RBAC                    | `config.py` ya lee `SESSION_SECRET`; las reglas de sesión y permisos se prueban con pytest desde el día 1.     |
+| Modelo de datos y migraciones (ADR-002) | PostgreSQL local listo por Compose; Alembic y SQLAlchemy ya están en dependencias y lockfile.                  |
+| Contratos de API y mocks                | FastAPI publica OpenAPI real en `/docs`; el proxy de Vite permite trabajar el frontend sin esperar al backend. |
+| Pantallas y formularios                 | Vite + Tailwind + TanStack Query + RHF/Zod ya compilando; el build se valida en CI.                            |
+| Dashboard e indicadores                 | Recharts está fijado en el lockfile y las agregaciones se harán en SQL sobre PostgreSQL.                       |
+| Informes CSV y boletines PDF            | El backend ya tiene dónde vivir la lógica server-side y cómo probarla.                                         |
+| Asistente IA (EDU-35, Must)             | Las variables `AI_*` ya están previstas; solo falta conectar OpenRouter con datos agregados autorizados.       |
+| Pruebas y despliegue (HT-004 / EDU-32)  | CI ya existe; el despliegue solo debe consumir el mismo build que CI valida.                                   |
+| Revisión de PR y DoD de cada historia   | Plantilla de PR y checklist en `.github/` y `CONTRIBUTING.md`; CI en verde es evidencia automática.            |
+
+> **Límite honesto:** esta base acelera y ordena la construcción, pero **no** sustituye el trabajo funcional. Todavía no hay autenticación, RBAC, modelo de datos ni despliegue cloud; esas piezas llegan por historias de Jira con migración, pruebas y revisión cruzada.
+
+## Stack aprobado
+
+| Capa     | Herramientas                                                                           |
+| -------- | -------------------------------------------------------------------------------------- |
+| Frontend | React, TypeScript, Vite, Tailwind CSS, TanStack Query, React Hook Form + Zod, Recharts |
+| Backend  | Python 3.12, `uv`, FastAPI, Pydantic, SQLAlchemy, Alembic                              |
+| Datos    | PostgreSQL (OLTP 3FN); Snowflake fuera del MVP                                         |
+| Calidad  | Ruff, ESLint, Prettier                                                                 |
+| Pruebas  | pytest, Vitest (Playwright en la matriz de pruebas)                                    |
+| CI       | GitHub Actions                                                                         |
+| IA       | OpenRouter (asistente obligatorio del producto)                                        |
+
+## Estructura
+
+```text
+.
+├── backend/                 API FastAPI y pruebas
+│   ├── src/educentral/      Código de la aplicación
+│   ├── tests/               Pruebas con pytest
+│   ├── pyproject.toml       Dependencias, Ruff y pytest
+│   └── uv.lock              Versiones fijadas de Python
+├── frontend/                SPA React + Vite
+│   ├── src/                 Componentes y utilidades
+│   ├── package.json         Dependencias y scripts
+│   └── package-lock.json    Versiones fijadas de Node
+├── .github/workflows/ci.yml CI obligatorio (nativo + Compose)
+├── compose.yaml             PostgreSQL, API y web locales
+└── .env.example             Variables de entorno sin secretos
+```
+
+## Requisitos
+
+- Node.js 20.19+, 22.13+ o 24+ (se recomienda 24 LTS) y npm.
+- Python 3.12 y [`uv`](https://docs.astral.sh/uv/).
+- Docker con Compose (opcional, para PostgreSQL local).
+
+## Inicio rápido
+
+```bash
 cp .env.example .env
+docker compose up -d db
+
+cd backend
+uv sync
+uv run uvicorn educentral.main:app --reload
+
+cd ../frontend
+npm ci
+npm run dev
 ```
 
-Elige una contraseña local para `POSTGRES_PASSWORD` en `.env` antes del primer arranque. PostgreSQL usa ese valor para inicializar el volumen. Luego construye las imágenes y espera a que los tres servicios estén listos.
+- API: `http://localhost:8000/api/v1/health`
+- Swagger: `http://localhost:8000/docs`
+- SPA: `http://localhost:5173`
 
-```sh
-docker compose up --build --wait
-docker compose ps
+Alternativa con Docker (los tres servicios, con migración automática al arrancar la API):
+
+```bash
+cp .env.example .env
+docker compose up --build
 ```
 
-Abre la [interfaz de desarrollo](http://127.0.0.1:5173). La pantalla comprueba el estado del backend a través del proxy de Vite. FastAPI publica el [contrato OpenAPI interactivo](http://127.0.0.1:8000/docs). Los puertos 5173 y 8000 se publican en loopback. PostgreSQL solo necesita la red interna de Compose.
+## Reglas reproducibles
 
-| Servicio | Código y dependencias |
-| --- | --- |
-| `web` | React, TypeScript y Vite en `frontend/`. La imagen usa Node 24 e instala `package-lock.json` con `npm ci`. |
-| `api` | FastAPI y SQLAlchemy en `backend/`. La imagen usa Python 3.12 y ejecuta `uv sync --locked` con `uv.lock`. |
-| `db` | PostgreSQL 16 con un volumen persistente. Compose configura la conexión del backend mediante las variables estándar de PostgreSQL. |
+| Regla            | Comando                                      | CI  |
+| ---------------- | -------------------------------------------- | --- |
+| Lint Python      | `cd backend && uv run ruff check .`          | Sí  |
+| Formato Python   | `cd backend && uv run ruff format --check .` | Sí  |
+| Pruebas backend  | `cd backend && uv run pytest`                | Sí  |
+| Lint frontend    | `cd frontend && npm run lint`                | Sí  |
+| Formato frontend | `cd frontend && npm run format:check`        | Sí  |
+| Pruebas frontend | `cd frontend && npm run test`                | Sí  |
+| Build frontend   | `cd frontend && npm run build`               | Sí  |
 
-Tras editar el código, repite `docker compose up --build --wait` para incorporar los cambios a las imágenes. Para apagar los servicios conservando los datos, usa `docker compose down`.
+Atajos: `make install`, `make lint`, `make format`, `make test`, `make build`.
 
-## Migración y disponibilidad
+Las versiones se fijan en `backend/uv.lock` y `frontend/package-lock.json`. No se instala una versión distinta sin actualizar el lockfile, el README y el PR.
 
-Al arrancar, la API espera a PostgreSQL y ejecuta `alembic upgrade head` antes de servir peticiones. La revisión inicial `0001_base` establece el historial en una base vacía. Los cambios aprobados del modelo de EDU-10 se incorporan con nuevas revisiones en `backend/migrations/versions/`.
+## Flujo de trabajo
 
-```sh
-docker compose exec api alembic current --check-heads
-curl -i http://127.0.0.1:8000/api/v1/health
-```
+- **GitHub Flow** con `main` protegida y ramas cortas.
+- Ramas: `feat/EDU-<id>-<slug>`, `fix/BUG-<id>`, `docs/<slug>`.
+- Commits en inglés con **Conventional Commits** y clave Jira: `feat(EDU-23): add attendance confirmation`.
+- PR en español, una aprobación de otra persona y CI en verde.
+- No se hace merge con conflictos ni con secretos.
+- Solo datos sintéticos en desarrollo, pruebas, demo y prompts de IA.
 
-El healthcheck ejecuta `SELECT 1`. Devuelve **200** y `{"status":"ok"}` si la conexión funciona. Con la API en ejecución, puedes comprobar la caída y la recuperación usando únicamente la base de este entorno local.
+El detalle completo está en [CONTRIBUTING.md](CONTRIBUTING.md) y en el portal de documentación: `/docs/arranque/estandares/`.
 
-```sh
-docker compose stop db
-curl -i http://127.0.0.1:8000/api/v1/health  # 503
-docker compose start db
-curl --fail --retry 10 --retry-all-errors --retry-delay 1 http://127.0.0.1:8000/api/v1/health
-```
+## Variables de entorno
 
-## Verificación de cambios
+Se copian desde `.env.example` a `.env`. El archivo `.env` está ignorado por Git. Los secretos reales se configuran en el proveedor cloud y en GitHub Actions, nunca en el repositorio.
 
-Con los servicios activos, ejecuta las comprobaciones del proyecto.
+| Variable                                | Uso                                              |
+| --------------------------------------- | ------------------------------------------------ |
+| `APP_ENV`                               | Ambiente (`local`, `test`, `demo`)               |
+| `POSTGRES_PASSWORD`                     | Contraseña local de PostgreSQL (solo desarrollo) |
+| `DATABASE_URL`                          | Conexión PostgreSQL                              |
+| `SESSION_SECRET`                        | Firma de sesión; obligatorio fuera de local      |
+| `ALLOWED_ORIGINS`                       | Orígenes CORS permitidos                         |
+| `MAX_UPLOAD_BYTES`                      | Límite de subida del logo                        |
+| `AI_PROVIDER`, `AI_API_KEY`, `AI_MODEL` | Asistente IA con OpenRouter                      |
 
-```sh
-docker compose exec api ruff check .
-docker compose exec api pytest -q
-docker compose exec web npm run lint
-docker compose exec web npm test
-docker compose exec web npm run build
-```
+## Estado
 
-Desarrolla cada historia en una rama corta desde `main`. Por ejemplo, EDU-12 usa `codex/edu-12-base-tecnica`. Abre un PR hacia `main`, enlaza la historia y adjunta la evidencia de aceptación. GitHub Actions levanta el entorno desde un clon limpio y comprueba la migración, el lint, las pruebas, la compilación y la recuperación del healthcheck. Integra el PR después de la revisión y de que pasen los controles.
-
-Mantén en Git los lockfiles y `.env.example` con valores de muestra. Guarda las credenciales locales en `.env`, excluido de Git. Puedes verificarlo con `git check-ignore -v .env`.
+Esqueleto inicial del MVP. No incluye todavía autenticación, RBAC ni el modelo de datos; esas piezas se incorporan por historias de Jira con migración de Alembic y pruebas.

@@ -1,6 +1,6 @@
 from alembic import context
 
-from app.database import engine
+from educentral.database import engine
 
 if context.is_offline_mode():
     context.configure(url=engine.url, literal_binds=True)

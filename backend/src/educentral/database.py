@@ -1,8 +1,11 @@
+"""Motor de SQLAlchemy y comprobación de conexión a PostgreSQL."""
+
 from sqlalchemy import create_engine, text
 
-# psycopg lee los parámetros PGHOST, PGPORT, PGDATABASE, PGUSER y PGPASSWORD.
+from educentral.config import settings
+
 engine = create_engine(
-    "postgresql+psycopg://",
+    settings.database_url,
     connect_args={"connect_timeout": 3},
     pool_pre_ping=True,
     pool_timeout=3,
@@ -10,5 +13,7 @@ engine = create_engine(
 
 
 def check_database() -> None:
+    """Ejecuta una consulta mínima para verificar que la base responde."""
+
     with engine.connect() as connection:
         connection.execute(text("SELECT 1"))
