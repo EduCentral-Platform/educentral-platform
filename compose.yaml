@@ -1,0 +1,21 @@
+name: educentral
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: educentral
+      POSTGRES_USER: educentral
+      POSTGRES_PASSWORD: educentral
+    ports:
+      - "5432:5432"
+    volumes:
+      - educentral_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U educentral -d educentral"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  educentral_pgdata:
