@@ -2,20 +2,47 @@ name: educentral
 
 services:
   db:
-    image: postgres:16-alpine
+    image: postgres:16-bookworm
     environment:
       POSTGRES_DB: educentral
       POSTGRES_USER: educentral
-      POSTGRES_PASSWORD: educentral
-    ports:
-      - "5432:5432"
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Configura POSTGRES_PASSWORD en .env}
     volumes:
-      - educentral_pgdata:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U educentral -d educentral"]
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "educentral", "-d", "educentral"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: ./backend
+    environment:
+      APP_ENV: ${APP_ENV:-local}
+      DATABASE_URL: postgresql+psycopg://educentral:${POSTGRES_PASSWORD:?Configura POSTGRES_PASSWORD en .env}@db:5432/educentral
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["sh", "-ec", "alembic upgrade head && exec uvicorn educentral.main:app --host 0.0.0.0 --port 8000"]
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=4).close()"]
       interval: 5s
       timeout: 5s
       retries: 10
 
+  web:
+    build: ./frontend
+    environment:
+      API_ORIGIN: http://api:8000
+    ports:
+      - "127.0.0.1:5173:5173"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5173/').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 5s
+      timeout: 4s
+      retries: 10
+
 volumes:
-  educentral_pgdata:
+  postgres_data:

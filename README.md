@@ -88,8 +88,8 @@ La base deja **camino libre** para el resto del trabajo, porque cada historia nu
 │   ├── src/                 Componentes y utilidades
 │   ├── package.json         Dependencias y scripts
 │   └── package-lock.json    Versiones fijadas de Node
-├── .github/workflows/ci.yml CI obligatorio
-├── compose.yaml             PostgreSQL local
+├── .github/workflows/ci.yml CI obligatorio (nativo + Compose)
+├── compose.yaml             PostgreSQL, API y web locales
 └── .env.example             Variables de entorno sin secretos
 ```
 
@@ -117,6 +117,13 @@ npm run dev
 - API: `http://localhost:8000/api/v1/health`
 - Swagger: `http://localhost:8000/docs`
 - SPA: `http://localhost:5173`
+
+Alternativa con Docker (los tres servicios, con migración automática al arrancar la API):
+
+```bash
+cp .env.example .env
+docker compose up --build
+```
 
 ## Reglas reproducibles
 
@@ -149,14 +156,15 @@ El detalle completo está en [CONTRIBUTING.md](CONTRIBUTING.md) y en el portal d
 
 Se copian desde `.env.example` a `.env`. El archivo `.env` está ignorado por Git. Los secretos reales se configuran en el proveedor cloud y en GitHub Actions, nunca en el repositorio.
 
-| Variable                                | Uso                                         |
-| --------------------------------------- | ------------------------------------------- |
-| `APP_ENV`                               | Ambiente (`local`, `test`, `demo`)          |
-| `DATABASE_URL`                          | Conexión PostgreSQL                         |
-| `SESSION_SECRET`                        | Firma de sesión; obligatorio fuera de local |
-| `ALLOWED_ORIGINS`                       | Orígenes CORS permitidos                    |
-| `MAX_UPLOAD_BYTES`                      | Límite de subida del logo                   |
-| `AI_PROVIDER`, `AI_API_KEY`, `AI_MODEL` | Asistente IA con OpenRouter                 |
+| Variable                                | Uso                                              |
+| --------------------------------------- | ------------------------------------------------ |
+| `APP_ENV`                               | Ambiente (`local`, `test`, `demo`)               |
+| `POSTGRES_PASSWORD`                     | Contraseña local de PostgreSQL (solo desarrollo) |
+| `DATABASE_URL`                          | Conexión PostgreSQL                              |
+| `SESSION_SECRET`                        | Firma de sesión; obligatorio fuera de local      |
+| `ALLOWED_ORIGINS`                       | Orígenes CORS permitidos                         |
+| `MAX_UPLOAD_BYTES`                      | Límite de subida del logo                        |
+| `AI_PROVIDER`, `AI_API_KEY`, `AI_MODEL` | Asistente IA con OpenRouter                      |
 
 ## Estado
 
