@@ -1,0 +1,30 @@
+from types import SimpleNamespace
+
+import pytest
+
+from educentral.core.errors import AppError
+from educentral.services.role_service import RoleService
+
+
+@pytest.fixture
+def service():
+    instance = RoleService.__new__(RoleService)
+    instance.repo = SimpleNamespace(
+        catalog=lambda: [
+            SimpleNamespace(code="grades.read", delegable=True),
+            SimpleNamespace(code="roles.manage", delegable=False),
+        ],
+    )
+    instance.effective = {("grades.read", "group"), ("roles.manage", "institution")}
+    return instance
+
+
+def test_delegates_permission_with_the_same_scope(service):
+    service._check_grants({("grades.read", "group")})
+
+
+@pytest.mark.parametrize("grant", [("grades.read", "institution"), ("roles.manage", "institution")])
+def test_does_not_delegate_wider_or_restricted_permission(service, grant):
+    with pytest.raises(AppError) as error:
+        service._check_grants({grant})
+    assert error.value.status_code == 403
