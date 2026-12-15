@@ -1,0 +1,200 @@
+{
+  ".github/workflows/ci.yml": {
+    "mtime": 1797261503.5762718,
+    "seen": 1797298411.7503846,
+    "ast_hash": "d06ec9582e0a8c73bbe11af00e84622e",
+    "semantic_hash": ""
+  },
+  "backend/migrations/env.py": {
+    "mtime": 1797261446.0362055,
+    "seen": 1797298411.750397,
+    "ast_hash": "08e27479240b038a053c2994db2ec73e",
+    "semantic_hash": ""
+  },
+  "backend/migrations/versions/0001_base.py": {
+    "mtime": 1797261402.53931,
+    "seen": 1797298411.7504036,
+    "ast_hash": "738516b4310ccdbd8dee996df5b23a7b",
+    "semantic_hash": ""
+  },
+  "backend/pyproject.toml": {
+    "mtime": 1797298384.5046961,
+    "seen": 1797298411.7504091,
+    "ast_hash": "370e4023971675b5958236fad38ba343",
+    "semantic_hash": ""
+  },
+  "backend/src/educentral/__init__.py": {
+    "mtime": 1797258757.5906272,
+    "seen": 1797298411.7504141,
+    "ast_hash": "9ab5a3cc42820b3356a055c02159c1dc",
+    "semantic_hash": ""
+  },
+  "backend/src/educentral/api/__init__.py": {
+    "mtime": 1797258757.5976386,
+    "seen": 1797298411.750419,
+    "ast_hash": "0ad2e26d1661d1974f0bdb5a4c9b6b69",
+    "semantic_hash": ""
+  },
+  "backend/src/educentral/api/routes/__init__.py": {
+    "mtime": 1797258757.6285927,
+    "seen": 1797298411.7504232,
+    "ast_hash": "da0829aa00da47a0fd0456a209b28f43",
+    "semantic_hash": ""
+  },
+  "backend/src/educentral/api/routes/health.py": {
+    "mtime": 1797261473.4286363,
+    "seen": 1797298411.7504268,
+    "ast_hash": "e6765cf386be1eb61e8d7e7d9d31f9d6",
+    "semantic_hash": ""
+  },
+  "backend/src/educentral/config.py": {
+    "mtime": 1797258757.5906272,
+    "seen": 1797298411.7504313,
+    "ast_hash": "54d0b9429e19407d25e79c832ae17846",
+    "semantic_hash": ""
+  },
+  "backend/src/educentral/database.py": {
+    "mtime": 1797261446.0332065,
+    "seen": 1797298411.7504346,
+    "ast_hash": "ad449bc9ec2e88703fa85e99473ffef5",
+    "semantic_hash": ""
+  },
+  "backend/src/educentral/main.py": {
+    "mtime": 1797258757.5826142,
+    "seen": 1797298411.7504382,
+    "ast_hash": "67e3acdfc97e25ef8dc166eaf98a8acc",
+    "semantic_hash": ""
+  },
+  "backend/tests/test_health.py": {
+    "mtime": 1797261492.61786,
+    "seen": 1797298411.7504427,
+    "ast_hash": "7593f0f2e084ee8b5fc8b34d6bd8ae81",
+    "semantic_hash": ""
+  },
+  "compose.yaml": {
+    "mtime": 1797261446.0172105,
+    "seen": 1797298411.7504466,
+    "ast_hash": "8731ec3c59b3abaef6483318e3c5d6ca",
+    "semantic_hash": ""
+  },
+  "frontend/.prettierrc.json": {
+    "mtime": 1797258775.8400993,
+    "seen": 1797298411.7504501,
+    "ast_hash": "83ec6fc6d260607b5a6a713749ea2431",
+    "semantic_hash": ""
+  },
+  "frontend/eslint.config.js": {
+    "mtime": 1797261409.072107,
+    "seen": 1797298411.7504537,
+    "ast_hash": "bbe132e85ad13ab853942c6ee2b65243",
+    "semantic_hash": ""
+  },
+  "frontend/package.json": {
+    "mtime": 1797261409.073506,
+    "seen": 1797298411.750457,
+    "ast_hash": "b47036ca1af8d5fad00db386b9b6b089",
+    "semantic_hash": ""
+  },
+  "frontend/src/App.tsx": {
+    "mtime": 1797258775.8434298,
+    "seen": 1797298411.7504609,
+    "ast_hash": "1d3c882f26e8c0e63bbd4e6c7b5bb0ca",
+    "semantic_hash": ""
+  },
+  "frontend/src/index.css": {
+    "mtime": 1797258775.8464334,
+    "seen": 1797298411.7504647,
+    "ast_hash": "d35181cb2cceb24b9a630c693215a111",
+    "semantic_hash": ""
+  },
+  "frontend/src/lib/format.test.ts": {
+    "mtime": 1797259167.876668,
+    "seen": 1797298411.7504685,
+    "ast_hash": "ab92b3b9b0cf49fe19ab1b511b8833cf",
+    "semantic_hash": ""
+  },
+  "frontend/src/lib/format.ts": {
+    "mtime": 1797258775.8714643,
+    "seen": 1797298411.7504725,
+    "ast_hash": "73319f915761ac1dee240bca06ee46b7",
+    "semantic_hash": ""
+  },
+  "frontend/src/main.tsx": {
+    "mtime": 1797261409.0736694,
+    "seen": 1797298411.7504764,
+    "ast_hash": "f58d4fb3d431fb4dafb9c89caed20ceb",
+    "semantic_hash": ""
+  },
+  "frontend/src/vite-env.d.ts": {
+    "mtime": 1797258775.8434298,
+    "seen": 1797298411.7504797,
+    "ast_hash": "0352474ba2918efe13895edbc3780d94",
+    "semantic_hash": ""
+  },
+  "frontend/tsconfig.json": {
+    "mtime": 1797261409.0738192,
+    "seen": 1797298411.7504847,
+    "ast_hash": "3e3a443f1c27a38912ad940bb9f91b4d",
+    "semantic_hash": ""
+  },
+  "frontend/vite.config.ts": {
+    "mtime": 1797261473.4226375,
+    "seen": 1797298411.7504883,
+    "ast_hash": "1719cc68f894057fe0cf04e5ad0644ac",
+    "semantic_hash": ""
+  },
+  "frontend/vitest.config.ts": {
+    "mtime": 1797258775.8400993,
+    "seen": 1797298411.7504923,
+    "ast_hash": "7f9d9fe793ca6831f69a164db93e14db",
+    "semantic_hash": ""
+  },
+  ".github/pull_request_template.md": {
+    "mtime": 1797258799.5152676,
+    "seen": 1797298411.7504961,
+    "ast_hash": "413aed3c42b6a62966d616205c146988",
+    "semantic_hash": ""
+  },
+  "CONTRIBUTING.md": {
+    "mtime": 1797298427.8501892,
+    "seen": 1797299663.3675747,
+    "ast_hash": "a41f05846f098b170d1cbf38b5a52ee0",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1797298424.2154238,
+    "seen": 1797299663.367577,
+    "ast_hash": "2ee9e18dfc9ce8878f0be7fde30bb529",
+    "semantic_hash": ""
+  },
+  "backend/README.md": {
+    "mtime": 1797258757.5655866,
+    "seen": 1797298411.7505078,
+    "ast_hash": "57d14a0e43864573a29e79395dcd7f86",
+    "semantic_hash": ""
+  },
+  "frontend/README.md": {
+    "mtime": 1797258775.8774717,
+    "seen": 1797298411.7505114,
+    "ast_hash": "960f730a00d3017f4c854997cf872ad1",
+    "semantic_hash": ""
+  },
+  "frontend/index.html": {
+    "mtime": 1797261409.0722616,
+    "seen": 1797298411.750515,
+    "ast_hash": "7904de36e352063d27b95b9e17823a6f",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1797298950.9918282,
+    "seen": 1797299663.3675718,
+    "ast_hash": "6635ef1e2e1a940656795093cfe9b751",
+    "semantic_hash": ""
+  },
+  "frontend/package-lock.json": {
+    "mtime": 1797261409.073304,
+    "seen": 1797298411.7505188,
+    "ast_hash": "9a41b16e308318f560f77eb7d2a6f36f",
+    "semantic_hash": ""
+  }
+}

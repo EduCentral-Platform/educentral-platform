@@ -166,6 +166,64 @@ Se copian desde `.env.example` a `.env`. El archivo `.env` está ignorado por Gi
 | `MAX_UPLOAD_BYTES`                      | Límite de subida del logo                        |
 | `AI_PROVIDER`, `AI_API_KEY`, `AI_MODEL` | Asistente IA con OpenRouter                      |
 
+## Guía para actualizar documentos y README
+
+Principio rector: **una sola fuente de verdad por tema**. Antes de escribir, decide qué tipo de cambio es y a qué archivo pertenece; si ya existe una página que lo cubre, actualízala en lugar de crear otra.
+
+### Qué evaluar antes de documentar
+
+| Pregunta                                             | Criterio                                                                                                                                |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| ¿Qué cambió realmente?                               | Documenta solo hechos verificables: un comando ejecutado, una decisión aprobada o un contrato vigente. Nada de intenciones como hechos. |
+| ¿Afecta arquitectura, datos o seguridad?             | Requiere **ADR** (o enmienda) además de la página; sin ADR aprobado va marcado como _Propuesta_.                                        |
+| ¿Qué módulos toca?                                   | Lista los módulos afectados y actualiza **cada uno** en su sección; no concentres todo en una sola página.                              |
+| ¿Expone secretos o datos reales?                     | Nunca. Solo variables sin valor (`.env.example`), ejemplos sintéticos y logs sanitizados.                                               |
+| ¿Cambia un contrato? (API, esquema, rutas, comandos) | Actualiza contrato y documento en el **mismo PR**; si no, quedan dos versiones distintas.                                               |
+| ¿Rompe enlaces o nombres?                            | Enlaces internos con formato `/docs/.../`; el build del portal falla si uno está roto. Nombres de tablas/campos/rutas en `snake_case`.  |
+| ¿Sigue vigente lo que borré o afirmé?                | Prohibido declarar verde una prueba no ejecutada o un ahorro no medido: si no hay evidencia, se escribe como hipótesis o pendiente.     |
+
+### Dónde va cada cosa
+
+| Tipo de información                                | Lugar correcto                                                                                               |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Decisiones de arquitectura, datos, seguridad (ADR) | Portal: `/docs/arranque/` (ADR-001/002) y enmienda con estado explícito                                      |
+| Diseño técnico (ER, diccionario, contratos)        | Portal: `/docs/ingenieria/`; artefactos descargables en `static/` del portal                                 |
+| Alcance, reglas de negocio, roles, backlog         | Portal: `/docs/producto/`; el estado operativo vive solo en Jira                                             |
+| Planificación, capacidad, ceremonias, riesgos      | Portal: `/docs/plan/`                                                                                        |
+| Cómo ejecutar, probar o desplegar este repo        | Este `README.md`, `backend/README.md` o `frontend/README.md` según aplique                                   |
+| Esquema físico de base de datos                    | Migración Alembic en `backend/migrations/` del repo de código (nunca un `.sql` suelto como fuente de verdad) |
+| Evidencia de pruebas y revisión                    | PR + ticket Jira (salida de comandos, build en verde), no páginas del portal                                 |
+| Documento maestro consolidado                      | **No editar a mano**: se regenera con script en el repo de documentación                                     |
+
+### Cuándo actualizar este README
+
+Actualiza la sección afectada en el mismo PR si cambia cualquiera de estos puntos: estructura de carpetas, requisitos (versiones de Node/Python), comandos de inicio/lint/pruebas/build, variables de entorno, servicios de `compose.yaml`, stack o flujo de trabajo. Si el cambio no toca ninguno, no lo inflas: la documentación crece con los hechos, no por costumbre.
+
+### Cómo hacer el cambio (paso a paso)
+
+1. Rama desde `main` actualizado: `docs/<slug>` en el repo de documentación o el repo de código según la tabla anterior.
+2. Edita el mínimo necesario: una página por tema, `sidebars.json` solo con tu línea nueva (avisa antes: es el archivo que más conflictos genera), sin reordenar ni reformatear archivos ajenos.
+3. Formato: texto en español; código, tablas, rutas y campos en inglés `snake_case`; fechas ISO 8601; frontmatter completo (`title`, `sidebar_label`, `description`) en páginas nuevas del portal.
+4. Verifica: `git status` limpio de archivos no deseados, `git add` por archivo específico (nunca `-A` a ciegas), `npm run build` en verde en el portal y Prettier en este repo.
+5. Commit en inglés con Conventional Commits y clave Jira: `docs(EDU-10): add data modeling design page`.
+6. PR en español con la plantilla: objetivo, historia, cambios, pruebas, evidencia, seguridad, base de datos y checklist DoD. Una aprobación de otra persona; nadie aprueba su propio PR; sin merge con CI en rojo ni conflictos.
+7. Antes de pedir revisión, integra `main` en tu rama (`git fetch && git rebase origin/main` o merge) y resuelve aquí los conflictos.
+8. Al cerrar: enlaza el PR en el ticket Jira y deja el estado operativo en Jira, no duplicado en el portal.
+
+## Graphify (grafo del código)
+
+El repositorio incluye el grafo de conocimiento generado por [Graphify](https://github.com/Graphify-Labs/graphify) (`graphifyy`, Apache-2.0), fijado como dependencia de desarrollo en `backend/pyproject.toml`. El grafo se construye con AST local (sin LLM ni costo de API) y queda en `graphify-out/`: `graph.json`, `GRAPH_REPORT.md`, `graph.html` (interactivo) y `manifest.json`. La caché (`graphify-out/cache/`) está ignorada por Git.
+
+```bash
+make graph                                                  # regenera el grafo (graphify update .)
+uv run --project backend graphify query "how does the health endpoint work"
+uv run --project backend graphify explain "health"
+uv run --project backend graphify path "App" "health"
+uv run --project backend graphify def health
+```
+
+Regla de equipo: después de modificar código, ejecuta `make graph` y commitea los artefactos del grafo junto con el cambio. Nunca edites archivos dentro de `graphify-out/` a mano. Detalle completo en el portal: `/docs/ingenieria/graphify/`.
+
 ## Estado
 
 Esqueleto inicial del MVP. No incluye todavía autenticación, RBAC ni el modelo de datos; esas piezas se incorporan por historias de Jira con migración de Alembic y pruebas.

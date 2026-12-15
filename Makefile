@@ -1,4 +1,4 @@
-.PHONY: install lint format test build
+.PHONY: install lint format test build graph
 
 install:
 	cd backend && uv sync
@@ -18,3 +18,6 @@ test:
 
 build:
 	cd frontend && npm run build
+
+graph:
+	uv run --project backend graphify update .

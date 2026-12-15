@@ -70,6 +70,7 @@ Reglas: longitud de línea 100, UTF-8, LF, indentación de 2 espacios (4 en Pyth
 - RLS habilitado en PostgreSQL como defensa en profundidad; no sustituye la autorización de aplicación.
 - Los logs no incluyen contraseñas, tokens ni datos personales innecesarios.
 - Probar aislamiento A/B en cada endpoint, exportación y PDF.
+- Tras modificar código, ejecutar `make graph` (`graphify update .`) y commitear `graphify-out/graph.json`, `GRAPH_REPORT.md`, `graph.html` y `manifest.json` junto con el cambio. Nunca editar `graphify-out/` a mano; la caché está ignorada por Git.
 
 ## 7. Referencias
 
