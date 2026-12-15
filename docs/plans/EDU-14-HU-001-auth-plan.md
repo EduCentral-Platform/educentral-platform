@@ -104,43 +104,20 @@ Siguiendo estrictamente **Layered Architecture** (reglas de negocio y autorizaci
      - `POST /api/v1/auth/switch-institution` (`200`, `401`, `403`, `404`, `422`)
    - Registrar el router en `backend/src/educentral/main.py` y verificar `/openapi.json`.
 
-### Fase 4 — Frontend (React + TypeScript + Tailwind + TanStack Query + RHF + Zod)
-
-1. **Cliente HTTP y manejo de CSRF (`frontend/src/lib/api.ts`):**
-   - Wrapper tipado sobre `fetch` con `credentials: 'same-origin'`.
-   - Almacenamiento del `csrf_token` exclusivamente en memoria (nunca en `localStorage` ni `sessionStorage`).
-   - Envío automático de `X-CSRF-Token` en métodos mutables (`POST`, `PUT`, `PATCH`, `DELETE`).
-   - Parseo de errores estándar `{code, message, details, request_id}` a una clase `ApiClientError`.
-2. **Módulo de autenticación (`frontend/src/features/auth/`):**
-   - `types.ts`: tipos `CsrfToken`, `LoginPayload`, `Me`, `MyInstitution`, `Grant`, `ApiError`.
-   - `api.ts`: funciones `getCsrfToken`, `login`, `getMe`, `logout`, `switchInstitution`.
-   - `AuthContext.tsx` / `useAuth.ts`: integración con TanStack Query (`['auth', 'me']`), inicialización de sesión al cargar la app, manejo de sesión expirada (`401 AUTH_REQUIRED`) y limpieza total de caché al hacer logout.
-3. **Pantallas y componentes UI (`frontend/src/features/auth/components/`):**
-   - `LoginPage.tsx`:
-     - Formulario con **React Hook Form + Zod** (validación de correo y contraseña obligatoria).
-     - Iconografía vectorial limpia (sin emojis), diseño responsive desde `360px` (RNF01) y accesible (labels explícitos, `aria-invalid`, `role="alert"`, foco visible y navegación por teclado — RNF12 / CP26).
-     - Estados: carga (`isPending`), error genérico (`AUTH_INVALID`), límite de intentos (`RATE_LIMITED` con tiempo de espera), sesión expirada.
-   - `AuthenticatedShell.tsx`:
-     - Vista autenticada base tras iniciar sesión: muestra usuario, institución activa, selector de institución (cuando el usuario tiene >1 membresía activa), resumen de permisos efectivos y botón de **Cerrar sesión**.
-   - Integración en `frontend/src/App.tsx`: renderizado condicional según estado de autenticación (loading -> `LoginPage` si no autenticado -> `AuthenticatedShell` si autenticado).
-
-### Fase 5 — Pruebas, Calidad y Evidencia (DoD)
+### Fase 4 — Pruebas, Calidad y Evidencia (Backend DoD)
 
 1. **Pruebas Backend (`backend/tests/`):**
    - Unitarias (`test_auth_security.py`, `test_auth_domain.py`): Argon2id, hashing SHA-256 de 32 bytes, reglas de estado de cuenta y expiración.
-   - Integración con PostgreSQL real (`test_auth_api.py`):
+   - Integración (`test_auth_api.py`):
      - **CP01:** login válido (`200` + cookie `HttpOnly`/`SameSite=Lax`), contraseña inválida (`401 AUTH_INVALID`), correo inexistente (`401 AUTH_INVALID` idéntico), usuario inactivo/bloqueado (`401 AUTH_INVALID`), consulta `/auth/me`, logout (`204` + cookie expirada) y rechazo posterior de la cookie revocada (`401 AUTH_REQUIRED`).
      - **CP24:** escritura sin `X-CSRF-Token` o con token inválido (`403 CSRF_INVALID`), sesión expirada (`401 AUTH_REQUIRED`), exceder intentos de login (`429 RATE_LIMITED` + `Retry-After`).
      - Cambio de institución (`switch-institution`): rotación de cookie/sesión y rechazo `404 NOT_FOUND` para institución ajena.
-     - Verificación de migración Alembic desde base vacía y seed idempotente.
-2. **Pruebas Frontend (`frontend/src/features/auth/*.test.tsx`):**
-   - Validación de formulario con Zod, renderizado de error genérico (`401`) y rate limit (`429`), flujo de login -> vista autenticada -> logout, verificación de que no se escribe ningún token en `localStorage`.
-3. **Quality Gates obligatorios antes del PR:**
+     - Verificación de migración Alembic desde base vacía y seed idempotente (contra PostgreSQL real).
+2. **Quality Gates obligatorios antes del PR:**
    - `cd backend && uv run ruff check . && uv run ruff format --check . && uv run pytest`
-   - `cd frontend && npm run lint && npm run format:check && npm run test && npm run build`
-   - `docker compose up --build --wait` y prueba end-to-end contra `http://127.0.0.1:5173`.
-4. **Documentación y PR:**
-   - Actualizar `README.md` / `backend/README.md` con instrucciones del seed sintético y variables de entorno nuevas.
+   - `docker compose up --build --wait` y validación de `alembic upgrade head`, seed y endpoints `/api/v1/auth/*`.
+3. **Documentación y PR:**
+   - Actualizar `backend/README.md` y `.env.example` con instrucciones del seed sintético y variables de entorno nuevas.
    - Commits en inglés con Conventional Commits (`feat(EDU-14): ...`, `test(EDU-14): ...`, `docs(EDU-14): ...`).
    - Abrir PR en español siguiendo `.github/pull_request_template.md`, adjuntando evidencia sanitizada de CP01 y CP24.
 
@@ -149,9 +126,8 @@ Siguiendo estrictamente **Layered Architecture** (reglas de negocio y autorizaci
 ## 4. Checklist de Seguimiento
 
 - [x] Rama `feat/EDU-14-auth` creada desde `main`
-- [x] Plan de acción documentado en la rama
+- [x] Plan de acción documentado en la rama (alcance Backend)
 - [ ] Fase 1: Dependencias, configuración, middleware `request_id`, errores estándar, seguridad Argon2id/CSRF y rate limit
 - [ ] Fase 2: Modelos SQLAlchemy, migración Alembic `0002_identity_and_auth` y seed sintético
 - [ ] Fase 3: Repositorios, dominio, servicio y routers `/api/v1/auth/*`
-- [ ] Fase 4: Cliente API, contexto de sesión, `LoginPage` y shell autenticado con logout
-- [ ] Fase 5: Pruebas CP01/CP24 (pytest + Vitest), verificación Docker Compose y PR en español
+- [ ] Fase 4: Pruebas CP01/CP24 (pytest + PostgreSQL), verificación Ruff/Docker y documentación backend
