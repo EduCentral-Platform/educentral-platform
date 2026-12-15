@@ -65,15 +65,15 @@ La base deja **camino libre** para el resto del trabajo, porque cada historia nu
 
 ## Stack aprobado
 
-| Capa     | Herramientas                                                                           |
-| -------- | -------------------------------------------------------------------------------------- |
-| Frontend | React, TypeScript, Vite, Tailwind CSS, TanStack Query, React Hook Form + Zod, Recharts |
-| Backend  | Python 3.12, `uv`, FastAPI, Pydantic, SQLAlchemy, Alembic                              |
-| Datos    | PostgreSQL (OLTP 3FN); Snowflake fuera del MVP                                         |
-| Calidad  | Ruff, ESLint, Prettier                                                                 |
-| Pruebas  | pytest, Vitest (Playwright en la matriz de pruebas)                                    |
-| CI       | GitHub Actions                                                                         |
-| IA       | OpenRouter (asistente obligatorio del producto)                                        |
+| Capa     | Herramientas                                                                                         |
+| -------- | ---------------------------------------------------------------------------------------------------- |
+| Frontend | React, TypeScript, Vite, React Router, Tailwind CSS, TanStack Query, React Hook Form + Zod, Recharts |
+| Backend  | Python 3.12, `uv`, FastAPI, Pydantic, SQLAlchemy, Alembic                                            |
+| Datos    | PostgreSQL (OLTP 3FN); Snowflake fuera del MVP                                                       |
+| Calidad  | Ruff, ESLint, Prettier                                                                               |
+| Pruebas  | pytest, Vitest (Playwright en la matriz de pruebas)                                                  |
+| CI       | GitHub Actions                                                                                       |
+| IA       | OpenRouter (asistente obligatorio del producto)                                                      |
 
 ## Estructura
 
