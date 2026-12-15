@@ -1,4 +1,6 @@
 import type { ReactElement } from 'react'
+import { Link } from 'react-router'
+import { useUsersSession } from '../users/useUsersSession'
 
 import { formatPercent } from '../../lib/format'
 import { useHealthQuery } from './useHealthQuery'
@@ -14,6 +16,7 @@ const stack: readonly string[] = [
 
 export function HomePage(): ReactElement {
   const health = useHealthQuery()
+  const { access } = useUsersSession()
   const apiStatus: string = health.isSuccess
     ? health.data.status
     : health.isError
@@ -32,6 +35,15 @@ export function HomePage(): ReactElement {
           institucionales.
         </p>
       </section>
+
+      {access?.users && (
+        <Link
+          className="w-fit rounded-lg bg-white px-5 py-3 font-semibold text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          to="/admin/usuarios"
+        >
+          Gestionar usuarios →
+        </Link>
+      )}
 
       <section className="grid gap-4 sm:grid-cols-2">
         <article className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
