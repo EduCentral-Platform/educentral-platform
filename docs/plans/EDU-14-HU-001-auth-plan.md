@@ -127,7 +127,7 @@ Siguiendo estrictamente **Layered Architecture** (reglas de negocio y autorizaci
 
 - [x] Rama `feat/EDU-14-auth` creada desde `main`
 - [x] Plan de acción documentado en la rama (alcance Backend)
-- [ ] Fase 1: Dependencias, configuración, middleware `request_id`, errores estándar, seguridad Argon2id/CSRF y rate limit
-- [ ] Fase 2: Modelos SQLAlchemy, migración Alembic `0002_identity_and_auth` y seed sintético
-- [ ] Fase 3: Repositorios, dominio, servicio y routers `/api/v1/auth/*`
-- [ ] Fase 4: Pruebas CP01/CP24 (pytest + PostgreSQL), verificación Ruff/Docker y documentación backend
+- [x] Fase 1: Dependencias, configuración, middleware `request_id`, errores estándar, seguridad Argon2id/CSRF y rate limit
+- [x] Fase 2: Modelos SQLAlchemy, migración Alembic `0002_identity_and_auth` y seed sintético
+- [x] Fase 3: Repositorios, dominio, servicio y routers `/api/v1/auth/*`
+- [x] Fase 4: Pruebas CP01/CP24 (pytest + PostgreSQL), verificación Ruff/Docker y documentación backend
