@@ -95,35 +95,29 @@ La base deja **camino libre** para el resto del trabajo, porque cada historia nu
 
 ## Requisitos
 
-- Node.js 20.19+, 22.13+ o 24+ (se recomienda 24 LTS) y npm.
-- Python 3.12 y [`uv`](https://docs.astral.sh/uv/).
-- Docker con Compose (opcional, para PostgreSQL local).
+- Docker en ejecución y Docker Compose v2 con soporte para `--wait`.
+- Para ejecutar los controles fuera de Docker, usa Node.js 24 LTS con npm, Python 3.12 y [`uv`](https://docs.astral.sh/uv/).
 
 ## Inicio rápido
 
-```bash
-cp .env.example .env
-docker compose up -d db
-
-cd backend
-uv sync
-uv run uvicorn educentral.main:app --reload
-
-cd ../frontend
-npm ci
-npm run dev
-```
-
-- API: `http://localhost:8000/api/v1/health`
-- Swagger: `http://localhost:8000/docs`
-- SPA: `http://localhost:5173`
-
-Alternativa con Docker (los tres servicios, con migración automática al arrancar la API):
+Desde la raíz del repositorio, crea `.env` a partir de la plantilla si aún no tienes uno.
 
 ```bash
-cp .env.example .env
-docker compose up --build
+test -f .env || cp .env.example .env
 ```
+
+Configura `POSTGRES_PASSWORD` en `.env` antes del primer arranque. Compose conecta la API a PostgreSQL por la red interna. La API aplica las migraciones de Alembic antes de aceptar peticiones.
+
+```bash
+docker compose up --build --wait
+docker compose ps
+curl --fail http://127.0.0.1:8000/api/v1/health
+```
+
+- SPA en [http://127.0.0.1:5173](http://127.0.0.1:5173).
+- Documentación de la API en [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
+
+El healthcheck confirma que la API puede consultar PostgreSQL. Para detener el entorno conservando el volumen de datos, ejecuta `docker compose down`.
 
 ## Reglas reproducibles
 
