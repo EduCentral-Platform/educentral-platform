@@ -11,15 +11,18 @@ from educentral.models.identity import (
     RolePermission,
     User,
 )
+from educentral.models.organization import Campus, Shift
 
 __all__ = [
     "AuthSession",
     "Base",
+    "Campus",
     "Institution",
     "Membership",
     "MembershipRole",
     "Permission",
     "Role",
     "RolePermission",
+    "Shift",
     "User",
 ]

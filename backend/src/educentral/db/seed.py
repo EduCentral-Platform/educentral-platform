@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 
 from educentral.core.security import hash_password
 from educentral.database import SessionLocal, set_tenant_context
+from educentral.db.seed_organization import seed_organization
 from educentral.models import (
     Institution,
     Membership,
@@ -163,6 +164,10 @@ def seed_identity_demo(db: Session, *, demo_password: str | None = None) -> None
         name="Colegio Demo Sur",
         primary_color="#1B6B5A",
     )
+
+    db.flush()
+    for tenant in (INSTITUTION_NORTE_ID, INSTITUTION_SUR_ID):
+        seed_organization(db, tenant)
 
     admin_grants = tuple((code, "institution") for code, _, _ in BASE_PERMISSIONS)
     teacher_grants = (
