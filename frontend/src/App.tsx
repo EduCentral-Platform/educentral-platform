@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 
 import { formatPercent } from './lib/format'
+import { RolesPanel } from './RolesPanel'
 
 type Health = {
   status: string
@@ -84,6 +85,7 @@ export default function App() {
           Esqueleto del monorepo. Los datos mostrados son sintéticos.
         </footer>
       </div>
+      <RolesPanel />
     </main>
   )
 }
