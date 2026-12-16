@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react'
 import { Link, NavLink, Outlet } from 'react-router'
+import { RolesPanel } from '../RolesPanel'
 
 type NavItem = {
   to: string
@@ -46,6 +47,9 @@ export function Layout(): ReactElement {
 
       <main className="mx-auto w-full max-w-4xl flex-1 px-6 py-10">
         <Outlet />
+        <div className="mt-8">
+          <RolesPanel />
+        </div>
       </main>
 
       <footer className="border-t border-slate-900 px-6 py-6">
