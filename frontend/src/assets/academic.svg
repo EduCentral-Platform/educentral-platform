@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" width="632" height="474">
+<g fill="none" stroke="#777" stroke-dasharray="3 5">
+<path d="M108 134v152M311 52v152M449 124v152M246 206v152"/>
+</g>
+<g transform="matrix(1 -.404 .91 .475 108 286)" stroke="#ddd" fill="#171717">
+<rect width="203" height="152" rx="3"/>
+<path d="M15 16H188V136H15ZM15 36H188 M15 56H188 M15 76H188 M15 96H188 M15 116H188 M86 16V136 M120 16V136 M154 16V136"/>
+</g>
+<g transform="matrix(1 -.404 .91 .475 108 210)" fill="#090E3F" stroke="#83A4F5">
+<rect width="203" height="152" rx="3"/>
+<path d="M18 114H100M18 124H76"/>
+</g>
+<g transform="matrix(1 -.404 .91 .475 108 134)" stroke="white" fill="#171717">
+<rect width="203" height="152" rx="3"/>
+<path d="M19 23H117 M19 32H85 M18 51H35V68H18ZM18 81H35V98H18ZM18 111H35V128H18ZM47 58H179 M47 88H179M47 118H179 M20 59L25 64L36 49 M20 89L25 94L36 79"/>
+</g>
+</svg>

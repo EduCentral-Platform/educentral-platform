@@ -1,6 +1,6 @@
 # Frontend de EduCentral
 
-SPA con React, TypeScript, Vite y Tailwind CSS. El estado de servidor se gestiona con TanStack Query; formularios y validación con React Hook Form y Zod; las gráficas con Recharts.
+SPA con React, TypeScript, Vite, React Router y Tailwind CSS. El estado de servidor se gestiona con TanStack Query; formularios y validación con React Hook Form y Zod; las gráficas con Recharts.
 
 ## Comandos
 
