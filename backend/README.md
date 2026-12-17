@@ -25,5 +25,7 @@ uv run uvicorn educentral.main:app --reload
 ## Endpoints de calificaciones (HU-013 / EDU-27)
 
 - `GET /api/v1/grading-schemes/{id}/results` — calcula notas ponderadas con `Decimal` (`ROUND_HALF_UP` al final) y reporta componentes obligatorios faltantes (`status: complete | incomplete`). Requiere permiso `grades.read` (`institution`, `assignment` o `group`).
+- Consulta SQL canónica de verificación: [backend/sql/edu27_grading_results.sql](sql/edu27_grading_results.sql).
+- Reglas de cálculo, precisión, ejemplos reproducibles y contrato para Frontend: [docs/plans/EDU-27-grading-rules-and-queries.md](../docs/plans/EDU-27-grading-rules-and-queries.md).
 
 La documentación del contrato queda en `http://localhost:8000/docs`.
