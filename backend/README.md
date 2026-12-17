@@ -22,4 +22,8 @@ uv run uvicorn educentral.main:app --reload
 - `POST /api/v1/auth/logout` — revoca la sesión en servidor y expira la cookie.
 - `POST /api/v1/auth/switch-institution` — cambia institución activa rotando sesión y token CSRF.
 
+## Endpoints de calificaciones (HU-013 / EDU-27)
+
+- `GET /api/v1/grading-schemes/{id}/results` — calcula notas ponderadas con `Decimal` (`ROUND_HALF_UP` al final) y reporta componentes obligatorios faltantes (`status: complete | incomplete`). Requiere permiso `grades.read` (`institution`, `assignment` o `group`).
+
 La documentación del contrato queda en `http://localhost:8000/docs`.
