@@ -2,12 +2,13 @@
 
 from datetime import date
 from decimal import Decimal
+from pathlib import Path
 from uuid import UUID, uuid4
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import select
-from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy import select, text
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
 from educentral.config import Settings
 from educentral.database import SessionLocal, check_database, set_tenant_context
@@ -304,3 +305,62 @@ def test_grading_results_end_to_end_in_postgres() -> None:
     cross_tenant = teacher_client.get(f"/api/v1/grading-schemes/{scheme_id}/results")
     assert cross_tenant.status_code == 404
     assert cross_tenant.json()["code"] == "NOT_FOUND"
+
+    # Paridad 1:1 entre la consulta SQL canónica (NUMERIC + ROUND) y la API Python (Decimal).
+    sql_path = Path(__file__).resolve().parents[1] / "sql" / "edu27_grading_results.sql"
+    canonical_sql = sql_path.read_text(encoding="utf-8")
+    with SessionLocal() as db:
+        set_tenant_context(db, INSTITUTION_NORTE_ID)
+        sql_rows = db.execute(
+            text(canonical_sql),
+            {
+                "institution_id": INSTITUTION_NORTE_ID,
+                "scheme_id": scheme_id,
+                "limit": 50,
+                "offset": 0,
+            },
+        ).all()
+
+    normalized_sql = [
+        {
+            "enrollment_id": str(row.enrollment_id),
+            "final_grade": f"{row.final_grade:.1f}" if row.final_grade is not None else None,
+            "status": row.status,
+            "missing_required_component_ids": [
+                str(cid) for cid in row.missing_required_component_ids
+            ],
+        }
+        for row in sql_rows
+    ]
+    assert normalized_sql == res.json()["items"]
+
+
+def test_grading_check_constraints_enforced_by_postgres() -> None:
+    """Valida que PostgreSQL rechace escalas, pesos y notas fuera de especificación."""
+
+    demo_password = "EduCentral.Demo2026!"
+    with SessionLocal() as db:
+        seed_identity_demo(db, demo_password=demo_password)
+
+    invalid_scales = [
+        ("Invertida", Decimal("5.0"), Decimal("1.0"), Decimal("3.0"), 1),
+        ("PrecisionAlta", Decimal("1.0"), Decimal("5.0"), Decimal("3.0"), 3),
+        ("UmbralDesalineado", Decimal("1.0"), Decimal("5.0"), Decimal("3.25"), 1),
+    ]
+    for name, min_v, max_v, threshold, precision in invalid_scales:
+        with SessionLocal() as db:
+            set_tenant_context(db, INSTITUTION_NORTE_ID)
+            db.add(
+                GradeScale(
+                    institution_id=INSTITUTION_NORTE_ID,
+                    name=f"{name}-{uuid4().hex[:6]}",
+                    min_value=min_v,
+                    max_value=max_v,
+                    threshold=threshold,
+                    precision=precision,
+                )
+            )
+            with pytest.raises(IntegrityError) as exc:
+                db.flush()
+            assert getattr(exc.value.orig, "sqlstate", None) == "23514"
+            db.rollback()
