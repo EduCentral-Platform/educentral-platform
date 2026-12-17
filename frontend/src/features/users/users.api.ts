@@ -2,11 +2,9 @@ import { api, isApiError } from '../../lib/api/apiClient'
 import {
   memberSchema,
   membersSchema,
-  rolesSchema,
   selectionSchema,
   sessionSchema,
   type Registration,
-  type Role,
 } from './users.types'
 
 // EDU-10 OpenAPI 0.1.0-review. La sesión determina la institución en todas las operaciones.
@@ -20,19 +18,6 @@ export async function listMembers(offset: number, signal: AbortSignal) {
 
 export async function getMember(id: string, signal: AbortSignal) {
   return memberSchema.parse(await api.get('/users/' + id, { signal }))
-}
-
-export async function listRoles(signal: AbortSignal) {
-  const roles: Role[] = []
-  while (true) {
-    const page = rolesSchema.parse(
-      await api.get('/roles', { params: { limit: 100, offset: roles.length }, signal }),
-    )
-    if (page.offset !== roles.length || (!page.items.length && roles.length < page.total))
-      throw new Error('Catálogo incompleto')
-    roles.push(...page.items)
-    if (roles.length >= page.total) return roles
-  }
 }
 
 export function membershipActions(token: string) {

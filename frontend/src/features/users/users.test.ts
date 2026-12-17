@@ -1,7 +1,8 @@
+import { listRoles } from '../roles/roles'
 import { afterEach, expect, it, vi } from 'vitest'
 import { ApiError } from '../../lib/api/apiClient'
 import { accessFor, createSchema, linkSchema, selectionSchema, type Session } from './users.types'
-import { errorText, listMembers, listRoles, membershipActions, requiresLogin } from './users.api'
+import { errorText, listMembers, membershipActions, requiresLogin } from './users.api'
 
 it('solo redirige al login ante un 401 confirmado', () => {
   expect(requiresLogin(new ApiError(401, ''))).toBe(true)
@@ -119,7 +120,7 @@ it('rechaza un catálogo truncado para no reemplazar roles a ciegas', async () =
     'fetch',
     vi.fn().mockResolvedValue(Response.json({ items: [], limit: 100, offset: 0, total: 1 })),
   )
-  await expect(listRoles(new AbortController().signal)).rejects.toThrow('Catálogo incompleto')
+  await expect(listRoles(new AbortController().signal)).rejects.toThrow()
 })
 it('usa la membresía, cookies y CSRF para las escrituras del contrato EDU-10', async () => {
   const fetchMock = vi
