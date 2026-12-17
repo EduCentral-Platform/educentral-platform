@@ -31,6 +31,7 @@ BASE_PERMISSIONS: tuple[tuple[str, str, bool], ...] = (
     ("users.manage", "Gestionar usuarios y membresías", False),
     ("attendance.read", "Consultar registros de asistencia", True),
     ("attendance.write", "Registrar asistencia de clase", True),
+    ("grades.read", "Consultar notas y resultados ponderados", True),
 )
 
 
@@ -174,6 +175,7 @@ def seed_identity_demo(db: Session, *, demo_password: str | None = None) -> None
         ("institution.read", "institution"),
         ("attendance.read", "assignment"),
         ("attendance.write", "assignment"),
+        ("grades.read", "assignment"),
     )
 
     roles_by_key: dict[tuple[UUID, str], Role] = {}
