@@ -1,5 +1,6 @@
 """Modelos SQLAlchemy de EduCentral."""
 
+from educentral.models.audit import AuditLog
 from educentral.models.base import Base
 from educentral.models.identity import (
     AuthSession,
@@ -14,6 +15,7 @@ from educentral.models.identity import (
 from educentral.models.organization import Campus, Shift
 
 __all__ = [
+    "AuditLog",
     "AuthSession",
     "Base",
     "Campus",

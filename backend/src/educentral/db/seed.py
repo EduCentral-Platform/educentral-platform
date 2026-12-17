@@ -31,6 +31,7 @@ BASE_PERMISSIONS: tuple[tuple[str, str, bool], ...] = (
     ("users.manage", "Gestionar usuarios y membresías", False),
     ("attendance.read", "Consultar registros de asistencia", True),
     ("attendance.write", "Registrar asistencia de clase", True),
+    ("audit.read", "Consultar eventos de auditoría institucional", False),
 )
 
 
