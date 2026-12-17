@@ -12,7 +12,14 @@ from educentral.core.security import hash_token
 from educentral.database import SessionLocal, check_database, set_tenant_context
 from educentral.db.seed import INSTITUTION_NORTE_ID, INSTITUTION_SUR_ID, seed_identity_demo
 from educentral.main import create_app
-from educentral.models import AuthSession, Membership, MembershipRole, Role, User
+from educentral.models import (
+    AuthSession,
+    Membership,
+    MembershipRole,
+    Role,
+    RolePermission,
+    User,
+)
 from educentral.repositories.auth_repository import AuthRepository
 
 
@@ -120,6 +127,7 @@ def test_admin_manages_custom_roles_in_active_institution() -> None:
         )
     )
     assert client.get("/api/v1/roles").status_code == 401
+    assert client.get("/api/v1/permissions").status_code == 401
     csrf = client.get("/api/v1/auth/csrf").json()["csrf_token"]
     login = client.post(
         "/api/v1/auth/login",
@@ -128,11 +136,30 @@ def test_admin_manages_custom_roles_in_active_institution() -> None:
     )
     assert login.status_code == 200
     headers = {"X-CSRF-Token": login.json()["csrf_token"]}
+    catalog_response = client.get("/api/v1/permissions")
+    assert catalog_response.status_code == 200
+    catalog = {item["code"]: item for item in catalog_response.json()}
+    assert catalog["attendance.read"]["delegable"] is True
+    assert catalog["roles.manage"]["delegable"] is False
+
+    base_role = next(role for role in client.get("/api/v1/roles").json() if role["is_system"])
     original = f"Rol de prueba {uuid4()}"
     data = {"name": original, "grants": [{"permission_code": "attendance.read", "scope": "group"}]}
     assert client.post("/api/v1/roles", json=data).status_code == 403
+    unknown = client.post(
+        "/api/v1/roles",
+        json={
+            "name": f"Inválido {uuid4()}",
+            "grants": [{"permission_code": "no.existe", "scope": "group"}],
+        },
+        headers=headers,
+    )
+    assert unknown.status_code == 422
+    assert unknown.json()["code"] == "UNKNOWN_PERMISSION"
     created = client.post("/api/v1/roles", json=data, headers=headers)
     assert created.status_code == 201, created.text
+    assert created.json()["is_system"] is False
+    assert created.json()["status"] == "active"
     assert client.post("/api/v1/roles", json=data, headers=headers).status_code == 409
     path = f"/api/v1/roles/{created.json()['id']}"
     assert (
@@ -143,12 +170,20 @@ def test_admin_manages_custom_roles_in_active_institution() -> None:
         ).status_code
         == 403
     )
+    base_path = f"/api/v1/roles/{base_role['id']}"
+    assert client.put(base_path, json=data, headers=headers).status_code == 403
+    assert client.post(f"{base_path}/deactivate", headers=headers).status_code == 403
+    base_after = next(
+        role for role in client.get("/api/v1/roles").json() if role["id"] == base_role["id"]
+    )
+    assert base_after == base_role
     assert (
         client.put(path, json={**data, "name": f"{original} editado"}, headers=headers).status_code
         == 200
     )
     role_id = UUID(created.json()["id"])
     grant = ("attendance.read", "group")
+    teacher_grant = ("attendance.read", "assignment")
     with SessionLocal() as db:
         member = db.scalar(
             select(Membership)
@@ -178,19 +213,45 @@ def test_admin_manages_custom_roles_in_active_institution() -> None:
             user_id=user_id,
             institution_id=INSTITUTION_NORTE_ID,
         )
-        assert grant in {(item.permission_code, item.scope) for item in effective}
+        effective_pairs = {(item.permission_code, item.scope) for item in effective}
+        assert grant in effective_pairs
+        assert teacher_grant in effective_pairs
+        assert ("roles.manage", "institution") not in effective_pairs
 
     assert client.put(f"/api/v1/roles/{foreign_id}", json=data, headers=headers).status_code == 404
+    assert client.post(f"/api/v1/roles/{foreign_id}/deactivate", headers=headers).status_code == 404
     inactive = client.post(f"{path}/deactivate", headers=headers)
     assert inactive.status_code == 200
     assert inactive.json()["status"] == "inactive"
+    assert inactive.json()["grants"] == [{"permission_code": "attendance.read", "scope": "group"}]
+    assert client.post(f"{path}/deactivate", headers=headers).status_code == 200
+    inactive_edit = client.put(
+        path,
+        json={**data, "name": f"{original} reactivado"},
+        headers=headers,
+    )
+    assert inactive_edit.status_code == 409
+    assert inactive_edit.json()["code"] == "ROLE_INACTIVE"
     listed = client.get("/api/v1/roles").json()
     assert any(role["is_system"] for role in listed)
-    assert any(role["id"] == created.json()["id"] for role in listed)
+    listed_created = next(role for role in listed if role["id"] == created.json()["id"])
+    assert listed_created["status"] == "inactive"
+    assert listed_created["grants"] == [{"permission_code": "attendance.read", "scope": "group"}]
     with SessionLocal() as db:
         effective = AuthRepository(db).list_effective_grants(
             user_id=user_id,
             institution_id=INSTITUTION_NORTE_ID,
         )
-        assert grant not in {(item.permission_code, item.scope) for item in effective}
+        effective_pairs = {(item.permission_code, item.scope) for item in effective}
+        assert grant not in effective_pairs
+        assert teacher_grant in effective_pairs
         assert db.get(MembershipRole, (INSTITUTION_NORTE_ID, membership_id, role_id)) is not None
+        retained_grant = db.scalar(
+            select(RolePermission).where(
+                RolePermission.institution_id == INSTITUTION_NORTE_ID,
+                RolePermission.role_id == role_id,
+                RolePermission.permission_code == "attendance.read",
+                RolePermission.scope == "group",
+            )
+        )
+        assert retained_grant is not None
