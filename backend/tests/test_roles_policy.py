@@ -1,4 +1,5 @@
 from types import SimpleNamespace
+from uuid import UUID
 
 import pytest
 
@@ -28,3 +29,21 @@ def test_does_not_delegate_wider_or_restricted_permission(service, grant):
     with pytest.raises(AppError) as error:
         service._check_grants({grant})
     assert error.value.status_code == 403
+
+
+def test_rejects_unknown_permission(service):
+    with pytest.raises(AppError) as error:
+        service._check_grants({("missing.permission", "group")})
+    assert error.value.status_code == 422
+    assert error.value.code == "UNKNOWN_PERMISSION"
+
+
+def test_refuses_to_modify_system_role():
+    instance = RoleService.__new__(RoleService)
+    instance.repo = SimpleNamespace(
+        get_role_for_update=lambda _: SimpleNamespace(is_system=True),
+    )
+    with pytest.raises(AppError) as error:
+        instance._editable(UUID(int=1))
+    assert error.value.status_code == 403
+    assert error.value.code == "ROLE_FORBIDDEN"
