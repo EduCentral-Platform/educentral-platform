@@ -10,7 +10,7 @@ import {
 } from './users.types'
 
 // EDU-10 OpenAPI 0.1.0-review. La sesión determina la institución en todas las operaciones.
-export async function readSession(signal: AbortSignal) {
+export async function readSession(signal?: AbortSignal) {
   return sessionSchema.parse(await api.get('/auth/me', { signal }))
 }
 

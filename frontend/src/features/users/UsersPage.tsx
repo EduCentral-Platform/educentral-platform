@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { Link, Navigate } from 'react-router'
+import { LogoutButton } from '../login/LogoutButton'
 import logo from '../../assets/educentral.svg'
 import { isApiError } from '../../lib/api/apiClient'
 import { listMembers, errorText, requiresLogin } from './users.api'
@@ -179,6 +180,7 @@ export function UsersPage() {
             <Link to="/admin/usuarios" aria-current="page">
               Usuarios
             </Link>
+            {profile && <LogoutButton token={profile.csrf_token} />}
           </nav>
           {profile && <span className="profile">{profile.full_name}</span>}
         </div>
