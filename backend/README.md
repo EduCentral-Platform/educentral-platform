@@ -22,4 +22,9 @@ uv run uvicorn educentral.main:app --reload
 - `POST /api/v1/auth/logout` — revoca la sesión en servidor y expira la cookie.
 - `POST /api/v1/auth/switch-institution` — cambia institución activa rotando sesión y token CSRF.
 
+## Auditoría y aislamiento multiinstitución (EDU-21 / HT-003)
+
+- `GET /api/v1/audit-events` — consulta eventos inmutables (`audit_log`) de la institución activa con filtros `action`, `entity_id`, `from`, `to` y paginación `limit`/`offset`. Requiere permiso `audit.read` (`institution` u `own`).
+- Contrato completo, catálogo de eventos, índices y reglas de retención en [docs/plans/EDU-21-audit-and-isolation.md](../docs/plans/EDU-21-audit-and-isolation.md).
+
 La documentación del contrato queda en `http://localhost:8000/docs`.
