@@ -2,7 +2,10 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { type ReactElement, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 
-import { login, loginErrors, loginSchema } from './login'
+import { useNavigate } from 'react-router'
+import { useQueryClient } from '@tanstack/react-query'
+import { readSession } from '../users/users.api'
+import { destination, login, loginErrors, loginSchema } from './login'
 import type { LoginValues, LoginError, LoginFormProps } from './login.types'
 
 export function LoginForm({ authenticate = login }: LoginFormProps): ReactElement {
@@ -15,6 +18,8 @@ export function LoginForm({ authenticate = login }: LoginFormProps): ReactElemen
     resolver: zodResolver(loginSchema),
     defaultValues: { email: '', password: '' },
   })
+  const navigate = useNavigate()
+  const client = useQueryClient()
   const busy = useRef(false)
   const [pending, setPending] = useState(false)
   const [failure, setFailure] = useState<LoginError>()
@@ -26,9 +31,20 @@ export function LoginForm({ authenticate = login }: LoginFormProps): ReactElemen
     setPending(true)
     setFailure(undefined)
     try {
-      const issue = await authenticate(credentials)
-      setFailure(issue)
-      if (issue === 'invalid') setFocus('password')
+      const result = await authenticate(credentials)
+      if (typeof result !== 'string') {
+        client.clear()
+        try {
+          const profile = await readSession()
+          if (profile.user_id !== result.user_id) return setFailure('session')
+          await navigate(destination(profile), { replace: true })
+        } catch {
+          setFailure('session')
+        }
+        return
+      }
+      setFailure(result)
+      if (result === 'invalid') setFocus('password')
     } catch {
       setFailure('connection')
     } finally {

@@ -1,23 +1,16 @@
+import { useNavigate } from 'react-router'
+import { apiRequest, isApiError } from './lib/api/apiClient'
 import { useState, type FormEvent } from 'react'
 
 type Scope = 'institution' | 'assignment' | 'group' | 'own'
 type Grant = { permission_code: string; scope: Scope }
 type Role = { id: string; name: string; status: string; is_system: boolean; grants: Grant[] }
 type Permission = { code: string; description: string; delegable: boolean }
-type Profile = { csrf_token: string }
 
 const scopes: Scope[] = ['institution', 'assignment', 'group', 'own']
 
-async function api<T>(path: string, options?: RequestInit): Promise<T> {
-  const response = await fetch(`/api/v1/${path}`, options)
-  if (response.status === 401) throw new Error('Inicia sesión para gestionar roles.')
-  if (response.status === 403) throw new Error('No tienes permiso para realizar esta operación.')
-  if (response.status === 409) throw new Error('El nombre ya está en uso o el rol está inactivo.')
-  if (!response.ok) throw new Error('No se pudo completar la operación.')
-  return (await response.json()) as T
-}
-
 export function RolesPanel() {
+  const navigate = useNavigate()
   const [roles, setRoles] = useState<Role[] | null>(null)
   const [permissions, setPermissions] = useState<Permission[]>([])
   const [editing, setEditing] = useState<Role | null>(null)
@@ -32,7 +25,14 @@ export function RolesPanel() {
     try {
       await action()
     } catch (failure) {
-      setError(failure instanceof Error ? failure.message : 'Error al gestionar roles.')
+      if (isApiError(failure)) {
+        if (failure.status === 401) return void navigate('/login', { replace: true })
+        if (failure.status === 403)
+          return setError('No tienes permiso para realizar esta operación.')
+        if (failure.status === 409)
+          return setError('El nombre ya está en uso o el rol está inactivo.')
+      }
+      setError('No se pudo completar la operación.')
     } finally {
       setBusy(false)
     }
@@ -40,8 +40,8 @@ export function RolesPanel() {
 
   async function refresh() {
     const [nextRoles, catalog] = await Promise.all([
-      api<Role[]>('roles'),
-      api<Permission[]>('permissions'),
+      apiRequest<Role[]>('roles'),
+      apiRequest<Permission[]>('permissions'),
     ])
     setRoles(nextRoles)
     setPermissions(catalog)
@@ -53,9 +53,9 @@ export function RolesPanel() {
     setGrants(role?.grants ?? [])
   }
 
-  async function mutate(path: string, method: string, body?: string) {
-    const profile = await api<Profile>('auth/me')
-    await api<Role>(path, {
+  async function mutate(path: string, method: 'POST' | 'PUT', body?: unknown) {
+    const profile = await apiRequest<{ csrf_token: string }>('auth/me')
+    await apiRequest<Role>(path, {
       method,
       headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': profile.csrf_token },
       body,
@@ -67,11 +67,7 @@ export function RolesPanel() {
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     void run(() =>
-      mutate(
-        editing ? `roles/${editing.id}` : 'roles',
-        editing ? 'PUT' : 'POST',
-        JSON.stringify({ name, grants }),
-      ),
+      mutate(editing ? `roles/${editing.id}` : 'roles', editing ? 'PUT' : 'POST', { name, grants }),
     )
   }
 

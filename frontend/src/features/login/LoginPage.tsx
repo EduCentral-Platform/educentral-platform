@@ -1,5 +1,8 @@
 import type { ReactElement } from 'react'
 
+import { Navigate } from 'react-router'
+import { useUsersSession } from '../users/useUsersSession'
+import { destination } from './login'
 import logo from '../../assets/educentral.svg'
 import illustration from '../../assets/academic.svg'
 import { LoginForm } from './LoginForm'
@@ -26,6 +29,8 @@ function AcademicPanel(): ReactElement {
 }
 
 export function LoginPage(): ReactElement {
+  const { profile, session } = useUsersSession()
+  if (profile) return <Navigate replace to={destination(profile)} />
   return (
     <main className="login-screen">
       <div className="login-page">
@@ -34,7 +39,7 @@ export function LoginPage(): ReactElement {
             <img src={logo} width="34" height="34" alt="" />
             EduCentral
           </header>
-          <LoginForm />
+          {session.isPending ? <p role="status">Verificando sesión…</p> : <LoginForm />}
         </section>
         <AcademicPanel />
       </div>
