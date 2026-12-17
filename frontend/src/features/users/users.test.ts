@@ -50,6 +50,30 @@ it('separa el permiso de gestionar usuarios del catálogo de roles', () => {
   ).toBe(false)
 })
 
+it('aplica permisos institucionales separados para leer y gestionar asignaciones y catálogos', () => {
+  const grants = [
+    { permission_code: 'assignments.read', scope: 'institution' },
+    { permission_code: 'catalog.read', scope: 'institution' },
+  ]
+  expect(accessFor({ ...session, effective_grants: grants })).toMatchObject({
+    assignmentsRead: true,
+    assignmentsManage: false,
+    catalogRead: true,
+  })
+  expect(
+    accessFor({
+      ...session,
+      effective_grants: [{ permission_code: 'assignments.manage', scope: 'institution' }],
+    }),
+  ).toMatchObject({ assignmentsRead: true, assignmentsManage: true, catalogRead: false })
+  expect(
+    accessFor({
+      ...session,
+      effective_grants: [{ permission_code: 'assignments.manage', scope: 'assignment' }],
+    }).assignmentsManage,
+  ).toBe(false)
+})
+
 it('valida nombre, correo y contraseña inicial sin enviar la institución', () => {
   expect(createSchema.parse({ ...account, institution_id: id })).toEqual(account)
   for (const bad of [{ full_name: ' ' }, { email: 'a@' }, { initial_password: 'x'.repeat(11) }])

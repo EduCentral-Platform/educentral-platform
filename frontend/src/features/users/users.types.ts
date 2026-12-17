@@ -44,7 +44,14 @@ export function accessFor(session: Session) {
     session.effective_grants.some(
       (grant) => grant.permission_code === code && grant.scope === 'institution',
     )
-  return { institution, users: allows('users.manage'), roles: allows('roles.manage') }
+  return {
+    institution,
+    users: allows('users.manage'),
+    roles: allows('roles.manage'),
+    assignmentsRead: allows('assignments.read') || allows('assignments.manage'),
+    assignmentsManage: allows('assignments.manage'),
+    catalogRead: allows('catalog.read'),
+  }
 }
 
 const status = z.enum(['active', 'inactive'])
