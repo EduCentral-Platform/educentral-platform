@@ -6,6 +6,12 @@ import { HomePage } from './features/home/HomePage'
 
 const routes: RouteObject[] = [
   {
+    path: '/docente/sesiones/:sessionId/asistencia/revision',
+    lazy: async () => ({
+      Component: (await import('./features/attendance/AttendanceReviewPage')).AttendanceReviewPage,
+    }),
+  },
+  {
     path: '/admin/usuarios',
     lazy: async () => {
       const { UsersPage } = await import('./features/users/UsersPage')

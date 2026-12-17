@@ -34,3 +34,7 @@ frontend/coverage/
 # Datos locales
 *.sqlite3
 *.db
+
+# Estado local de Graphify
+graphify-out/cache/
+graphify-out/.graphify*
