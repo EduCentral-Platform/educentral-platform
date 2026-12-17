@@ -7,12 +7,14 @@ from uuid import UUID, uuid4
 import pytest
 from fastapi.testclient import TestClient
 
-from educentral.api.deps import get_auth_service
+from educentral.api.deps import get_audit_service, get_auth_service
 from educentral.config import Settings
 from educentral.core.rate_limit import LoginRateLimiter
 from educentral.core.security import hash_password
+from educentral.domain.audit import AuditEventInput, AuditEventRecord, AuditFilters
 from educentral.domain.auth import EffectiveGrant, InstitutionSummary
 from educentral.main import create_app
+from educentral.services.audit_service import AuditService
 from educentral.services.auth_service import AuthService
 
 
@@ -178,7 +180,37 @@ def auth_env() -> tuple[TestClient, _InMemoryAuthRepository, Settings]:
         service._repo = repo  # type: ignore[assignment]
         return service
 
+    class _InMemoryAuditRepo:
+        def __init__(self) -> None:
+            self.events: list[AuditEventRecord] = []
+
+        def append(self, entry: AuditEventInput, *, commit: bool = False) -> AuditEventRecord:
+            record = AuditEventRecord(
+                id=uuid4(),
+                institution_id=entry.institution_id,
+                actor_user_id=entry.actor_user_id,
+                action=entry.action,
+                entity_type=entry.entity_type,
+                entity_id=entry.entity_id,
+                result=entry.result,
+                request_id=entry.request_id,
+                metadata=entry.metadata,
+                created_at=datetime.now(UTC),
+            )
+            self.events.append(record)
+            return record
+
+        def list_events(
+            self,
+            *,
+            institution_id: UUID,
+            filters: AuditFilters,
+        ) -> tuple[tuple[AuditEventRecord, ...], int]:
+            return (), 0
+
+    audit_service = AuditService(db=None, repository=_InMemoryAuditRepo())
     app.dependency_overrides[get_auth_service] = override_service
+    app.dependency_overrides[get_audit_service] = lambda: audit_service
     client = TestClient(app)
     return client, repo, test_settings
 
