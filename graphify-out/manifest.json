@@ -228,8 +228,8 @@
     "semantic_hash": ""
   },
   "backend/tests/test_auth_postgres_integration.py": {
-    "mtime": 1797510457.494294,
-    "seen": 1797510463.9390461,
+    "mtime": 1797511137.6527917,
+    "seen": 1797516942.6979225,
     "ast_hash": "48a8c55d04d18472318b577328360feb",
     "semantic_hash": ""
   },
@@ -246,8 +246,8 @@
     "semantic_hash": ""
   },
   "backend/tests/test_roles_policy.py": {
-    "mtime": 1797510457.494294,
-    "seen": 1797510463.9390492,
+    "mtime": 1797511137.6527917,
+    "seen": 1797516942.6979933,
     "ast_hash": "a3d52c0e19eb957cd0cfc5309af27e01",
     "semantic_hash": ""
   },
@@ -270,21 +270,15 @@
     "semantic_hash": ""
   },
   "frontend/package.json": {
-    "mtime": 1797424608.104783,
-    "seen": 1797510463.9390543,
-    "ast_hash": "5faa4d2665d9ddb521745dcc27fcb12a",
+    "mtime": 1797511986.6216009,
+    "seen": 1797516942.698061,
+    "ast_hash": "fe50c42985bd2f4389dd5abc2bc60239",
     "semantic_hash": ""
   },
   "frontend/src/App.tsx": {
     "mtime": 1797424608.104783,
     "seen": 1797510463.9390552,
     "ast_hash": "30bc68838803799c3b66fd753a464197",
-    "semantic_hash": ""
-  },
-  "frontend/src/RolesPanel.tsx": {
-    "mtime": 1797422366.7025118,
-    "seen": 1797510463.939056,
-    "ast_hash": "864ec731be2b6bff1c9fd9dadca9e985",
     "semantic_hash": ""
   },
   "frontend/src/index.css": {
@@ -330,9 +324,9 @@
     "semantic_hash": ""
   },
   "frontend/vitest.config.ts": {
-    "mtime": 1797338059.0936463,
-    "seen": 1797510463.9390874,
-    "ast_hash": "7f9d9fe793ca6831f69a164db93e14db",
+    "mtime": 1797511986.6223605,
+    "seen": 1797516942.6985679,
+    "ast_hash": "2591cc123e31e0ac0c3e404c0dd323b7",
     "semantic_hash": ""
   },
   ".github/pull_request_template.md": {
@@ -366,15 +360,15 @@
     "semantic_hash": ""
   },
   "docs/plans/EDU-16-role-management.md": {
-    "mtime": 1797510457.494294,
-    "seen": 1797510463.9390934,
+    "mtime": 1797511137.6527917,
+    "seen": 1797516942.6986692,
     "ast_hash": "c9de767e02e0c9c18dab5be37828e65b",
     "semantic_hash": ""
   },
   "frontend/README.md": {
-    "mtime": 1797424608.1035476,
-    "seen": 1797510463.9390943,
-    "ast_hash": "3449a0d00bac01906623e0ca28020d21",
+    "mtime": 1797516928.9030092,
+    "seen": 1797516942.6986704,
+    "ast_hash": "bf5f8a8e014cb23af41fabbc58748572",
     "semantic_hash": ""
   },
   "frontend/index.html": {
@@ -414,9 +408,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/Layout.tsx": {
-    "mtime": 1797424608.1056662,
-    "seen": 1797510463.9390566,
-    "ast_hash": "7cb669c160d7800790792459b9ddfecd",
+    "mtime": 1797516633.4678113,
+    "seen": 1797516942.6980863,
+    "ast_hash": "fbf0c42e876ead915f48fe053fa53908",
     "semantic_hash": ""
   },
   "frontend/src/components/NotFoundPage.tsx": {
@@ -426,9 +420,9 @@
     "semantic_hash": ""
   },
   "frontend/src/features/home/HomePage.tsx": {
-    "mtime": 1797509104.971483,
-    "seen": 1797510463.9390638,
-    "ast_hash": "1bcc865dec6398dba7b0df09c3abdc06",
+    "mtime": 1797516633.4679043,
+    "seen": 1797516942.6981268,
+    "ast_hash": "fc6332d501144639551427286170ddd1",
     "semantic_hash": ""
   },
   "frontend/src/features/home/home.api.ts": {
@@ -450,15 +444,15 @@
     "semantic_hash": ""
   },
   "frontend/src/features/login/LoginForm.tsx": {
-    "mtime": 1797424608.1059263,
-    "seen": 1797510463.939067,
-    "ast_hash": "00fb670827737bf5391d9e334dc2a1a3",
+    "mtime": 1797511986.6223605,
+    "seen": 1797516942.69821,
+    "ast_hash": "bf4b31d1f319b950c324ecea67464c63",
     "semantic_hash": ""
   },
   "frontend/src/features/login/LoginPage.tsx": {
-    "mtime": 1797424608.1060824,
-    "seen": 1797510463.9390678,
-    "ast_hash": "ce26d241d5db37a946bad8e1fce34141",
+    "mtime": 1797511986.6223605,
+    "seen": 1797516942.698211,
+    "ast_hash": "b7a0f7874cce96f29b3c874ef037839e",
     "semantic_hash": ""
   },
   "frontend/src/features/login/login.css": {
@@ -468,33 +462,33 @@
     "semantic_hash": ""
   },
   "frontend/src/features/login/login.test.ts": {
-    "mtime": 1797424608.1060824,
-    "seen": 1797510463.9390693,
-    "ast_hash": "82695899f088ea2421c6b44270b7f3b7",
+    "mtime": 1797511986.6223605,
+    "seen": 1797516942.6982396,
+    "ast_hash": "c81b1e6a34cad3440a61a69ddc7812e2",
     "semantic_hash": ""
   },
   "frontend/src/features/login/login.ts": {
-    "mtime": 1797424608.1060824,
-    "seen": 1797510463.93907,
-    "ast_hash": "06d509750de659145c4ea535f78700c6",
+    "mtime": 1797511986.6223605,
+    "seen": 1797516942.6982405,
+    "ast_hash": "8c7921ab425be96e98616f9d70039bfa",
     "semantic_hash": ""
   },
   "frontend/src/features/login/login.types.ts": {
-    "mtime": 1797424608.1060824,
-    "seen": 1797510463.9390707,
-    "ast_hash": "3f4e263c54800e75d72bd94ef31191cb",
+    "mtime": 1797511986.6223605,
+    "seen": 1797516942.6982412,
+    "ast_hash": "774dd952256776dc4792c0f178402e85",
     "semantic_hash": ""
   },
   "frontend/src/features/users/MemberDialog.tsx": {
-    "mtime": 1797424608.1060824,
-    "seen": 1797510463.9390714,
-    "ast_hash": "97c91803692a00a8c85d15cba8b29a3d",
+    "mtime": 1797516929.338996,
+    "seen": 1797516942.698247,
+    "ast_hash": "331ec139fe5bfa016bd737179ee6b68f",
     "semantic_hash": ""
   },
   "frontend/src/features/users/UsersPage.tsx": {
-    "mtime": 1797424608.1064837,
-    "seen": 1797510463.9390726,
-    "ast_hash": "aa8e465285c4a189eb2250b9a222af94",
+    "mtime": 1797516633.468269,
+    "seen": 1797516942.698248,
+    "ast_hash": "e8847ba6e3b6a36df11e5ae2b8549ade",
     "semantic_hash": ""
   },
   "frontend/src/features/users/useUsersSession.ts": {
@@ -504,9 +498,9 @@
     "semantic_hash": ""
   },
   "frontend/src/features/users/users.api.ts": {
-    "mtime": 1797424608.106608,
-    "seen": 1797510463.9390738,
-    "ast_hash": "0377c9593bac83049962938a86e6b493",
+    "mtime": 1797516633.4680068,
+    "seen": 1797516942.6982765,
+    "ast_hash": "525b809aa23033ca81d71a525f50913c",
     "semantic_hash": ""
   },
   "frontend/src/features/users/users.css": {
@@ -516,15 +510,15 @@
     "semantic_hash": ""
   },
   "frontend/src/features/users/users.test.ts": {
-    "mtime": 1797509104.971483,
-    "seen": 1797510463.9390755,
-    "ast_hash": "3013a8911f53b8399c87b582bf8b24a5",
+    "mtime": 1797516716.876679,
+    "seen": 1797516942.6983042,
+    "ast_hash": "1e5474345e8de9296cc75d8e3e58c49f",
     "semantic_hash": ""
   },
   "frontend/src/features/users/users.types.ts": {
-    "mtime": 1797509104.971483,
-    "seen": 1797510463.9390764,
-    "ast_hash": "e3c7c950ff040b517eb0117155cd4865",
+    "mtime": 1797516633.4680645,
+    "seen": 1797516942.6983054,
+    "ast_hash": "9e52a3763368dd2ba5d4aab6eb94a6da",
     "semantic_hash": ""
   },
   "frontend/src/lib/api/api.types.ts": {
@@ -552,9 +546,9 @@
     "semantic_hash": ""
   },
   "frontend/src/router.tsx": {
-    "mtime": 1797510457.5013566,
-    "seen": 1797510463.939084,
-    "ast_hash": "2fe2f8e785aa878c34bb13b880e7303d",
+    "mtime": 1797516716.9076786,
+    "seen": 1797516942.6985037,
+    "ast_hash": "d8f7e14004095551a772c4ecb77ce61b",
     "semantic_hash": ""
   },
   "frontend/public/Inter-OFL.txt": {
@@ -578,61 +572,145 @@
   "modelo-oltp.sql": {
     "mtime": 1797338059.094907,
     "seen": 1797510463.939088,
-    "ast_hash": "f57deeef672820469930cf4008b9b5ef",
+    "ast_hash": "",
     "semantic_hash": ""
   },
   "frontend/e2e/attendance.py": {
-    "mtime": 1797510457.501076,
-    "seen": 1797510463.9390523,
+    "mtime": 1797511986.620926,
+    "seen": 1797516942.6980374,
     "ast_hash": "7766085f7496697fa0e3f0effd3f175a",
     "semantic_hash": ""
   },
   "frontend/src/features/attendance/AttendanceDialog.tsx": {
-    "mtime": 1797510457.501076,
-    "seen": 1797510463.939058,
+    "mtime": 1797511986.621894,
+    "seen": 1797516942.69812,
     "ast_hash": "5652aed28a0f46a2ed9aaee767e204b6",
     "semantic_hash": ""
   },
   "frontend/src/features/attendance/AttendanceReviewPage.tsx": {
-    "mtime": 1797510457.5013566,
-    "seen": 1797510463.9390593,
+    "mtime": 1797511986.622142,
+    "seen": 1797516942.6981218,
     "ast_hash": "26922bcd0a13e9aec6a45de171d4c4b8",
     "semantic_hash": ""
   },
   "frontend/src/features/attendance/attendance.api.ts": {
-    "mtime": 1797510457.5013566,
-    "seen": 1797510463.93906,
+    "mtime": 1797511986.622142,
+    "seen": 1797516942.6981225,
     "ast_hash": "1627a044526ce8f12110200dfa6e72c9",
     "semantic_hash": ""
   },
   "frontend/src/features/attendance/attendance.css": {
-    "mtime": 1797510457.5013566,
-    "seen": 1797510463.9390607,
+    "mtime": 1797511986.6222503,
+    "seen": 1797516942.6981235,
     "ast_hash": "347f3b6770161cf005f746766213d6d9",
     "semantic_hash": ""
   },
   "frontend/src/features/attendance/attendance.test.ts": {
-    "mtime": 1797510457.5013566,
-    "seen": 1797510463.9390614,
+    "mtime": 1797511986.6222503,
+    "seen": 1797516942.6981246,
     "ast_hash": "a76c46742f22a9fa1fe6296ee3a8f953",
     "semantic_hash": ""
   },
   "frontend/src/features/attendance/attendance.types.ts": {
-    "mtime": 1797510457.5013566,
-    "seen": 1797510463.9390624,
+    "mtime": 1797511986.6222503,
+    "seen": 1797516942.6981254,
     "ast_hash": "d5b9eeb7502feb6422b1058570c79853",
     "semantic_hash": ""
   },
   "frontend/src/features/attendance/useAttendanceReview.ts": {
-    "mtime": 1797510457.5013566,
-    "seen": 1797510463.939063,
+    "mtime": 1797511986.6222503,
+    "seen": 1797516942.698126,
     "ast_hash": "f196f7cdd12ffcf811b1dc9eb8792c9d",
     "semantic_hash": ""
   },
+  "frontend/e2e/roles.py": {
+    "mtime": 1797516928.8650863,
+    "seen": 1797516942.698039,
+    "ast_hash": "4efbb2b19df8b9f7bf5db97ce0620600",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/assignments/AssignmentsPage.tsx": {
+    "mtime": 1797511986.621715,
+    "seen": 1797516942.6981142,
+    "ast_hash": "16b4d3cfd66c33a97b0a11606cb0953e",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/assignments/assignments.api.ts": {
+    "mtime": 1797511986.621894,
+    "seen": 1797516942.6981153,
+    "ast_hash": "2ef5cf0f7375625e27c3d60debc66475",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/assignments/assignments.css": {
+    "mtime": 1797511986.621894,
+    "seen": 1797516942.6981163,
+    "ast_hash": "61a4392a2daaa9ae7c331bda3b3c06f4",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/assignments/assignments.test.ts": {
+    "mtime": 1797511986.621894,
+    "seen": 1797516942.6981175,
+    "ast_hash": "3af82817140851650880c44412cffb8f",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/assignments/assignments.types.ts": {
+    "mtime": 1797511986.621894,
+    "seen": 1797516942.6981184,
+    "ast_hash": "00caa6e021cec1e736f0aef67fe589aa",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/assignments/useAssignmentsSession.ts": {
+    "mtime": 1797511986.621894,
+    "seen": 1797516942.6981192,
+    "ast_hash": "b28c36d33c9c55d1f4da1eb4820bdb96",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/login/LoginForm.test.tsx": {
+    "mtime": 1797511986.6223605,
+    "seen": 1797516942.698209,
+    "ast_hash": "87b57afd02ff15f836b7da0c0219813b",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/login/LogoutButton.tsx": {
+    "mtime": 1797511986.6223605,
+    "seen": 1797516942.698212,
+    "ast_hash": "34c8092d7f36054bc94ab149e03220ed",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/roles/RoleForm.tsx": {
+    "mtime": 1797516929.2021992,
+    "seen": 1797516942.6982422,
+    "ast_hash": "105bacced43878e8107bf23358033998",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/roles/RolesPage.test.tsx": {
+    "mtime": 1797516867.621854,
+    "seen": 1797516942.6982434,
+    "ast_hash": "3bdc501b7825f64bbd3306234148b91b",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/roles/RolesPage.tsx": {
+    "mtime": 1797516929.3099968,
+    "seen": 1797516942.698244,
+    "ast_hash": "ea62d4f8e4577b7ff821d91f88739647",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/roles/roles.css": {
+    "mtime": 1797516716.7486799,
+    "seen": 1797516942.698245,
+    "ast_hash": "e2b8c9835a785d267cbef1adfa4b6507",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/roles/roles.ts": {
+    "mtime": 1797516716.7716799,
+    "seen": 1797516942.698246,
+    "ast_hash": "a4c432a13fa2f3f32b00bf3b5c2486a2",
+    "semantic_hash": ""
+  },
   "frontend/package-lock.json": {
-    "mtime": 1797424608.1046255,
-    "seen": 1797510463.939099,
-    "ast_hash": "5b8f8db9c97146d1f2470a6e3bb2f2e8",
+    "mtime": 1797511986.6216009,
+    "seen": 1797516942.6987796,
+    "ast_hash": "91426309644e1d830e48ae464624a825",
     "semantic_hash": ""
   }
 }
