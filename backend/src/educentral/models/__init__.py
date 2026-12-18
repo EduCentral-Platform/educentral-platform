@@ -12,11 +12,14 @@ from educentral.models.identity import (
     User,
 )
 from educentral.models.organization import Campus, Shift
+from educentral.models.students import Enrollment, EnrollmentHistory, Student, StudentGroup
 
 __all__ = [
     "AuthSession",
     "Base",
     "Campus",
+    "Enrollment",
+    "EnrollmentHistory",
     "Institution",
     "Membership",
     "MembershipRole",
@@ -24,5 +27,7 @@ __all__ = [
     "Role",
     "RolePermission",
     "Shift",
+    "Student",
+    "StudentGroup",
     "User",
 ]
