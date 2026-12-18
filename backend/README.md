@@ -22,4 +22,11 @@ uv run uvicorn educentral.main:app --reload
 - `POST /api/v1/auth/logout` — revoca la sesión en servidor y expira la cookie.
 - `POST /api/v1/auth/switch-institution` — cambia institución activa rotando sesión y token CSRF.
 
+## Configuración institucional, sedes y jornadas (HU-002 / EDU-15)
+
+- `GET, PATCH /api/v1/institution` y `GET, POST /api/v1/institution/logo` (PNG/JPEG ≤ 2 MiB recodificado en servidor, `expected_version`).
+- `GET, POST /api/v1/campuses` y `GET, PATCH, DELETE /api/v1/campuses/{id}`.
+- `GET, POST /api/v1/shifts` y `GET, PATCH, DELETE /api/v1/shifts/{id}`.
+- Contrato completo en [docs/plans/EDU-15-organization-api.md](../docs/plans/EDU-15-organization-api.md).
+
 La documentación del contrato queda en `http://localhost:8000/docs`.
