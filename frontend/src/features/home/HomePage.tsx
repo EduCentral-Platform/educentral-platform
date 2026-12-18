@@ -36,6 +36,15 @@ export function HomePage(): ReactElement {
         </p>
       </section>
 
+      {access?.roles && (
+        <Link
+          className="w-fit rounded-lg bg-white px-5 py-3 font-semibold text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          to="/admin/roles"
+        >
+          Roles y permisos →
+        </Link>
+      )}
+
       {access?.users && (
         <Link
           className="w-fit rounded-lg bg-white px-5 py-3 font-semibold text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"

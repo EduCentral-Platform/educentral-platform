@@ -81,7 +81,13 @@ class User(Base):
     """Identidad global de usuario."""
 
     __tablename__ = "users"
-    __table_args__ = (CheckConstraint("status IN ('active','inactive','locked')", name="status"),)
+    __table_args__ = (
+        CheckConstraint("status IN ('active','inactive','locked')", name="status"),
+        CheckConstraint(
+            "char_length(email::text) BETWEEN 3 AND 254 AND email::text !~ '[[:space:]]'",
+            name="email_format",
+        ),
+    )
 
     id: Mapped[UUID] = mapped_column(
         PG_UUID(as_uuid=True),
