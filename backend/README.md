@@ -22,4 +22,10 @@ uv run uvicorn educentral.main:app --reload
 - `POST /api/v1/auth/logout` — revoca la sesión en servidor y expira la cookie.
 - `POST /api/v1/auth/switch-institution` — cambia institución activa rotando sesión y token CSRF.
 
+## Informes y exportación CSV (HU-016 / EDU-30)
+
+- `GET /api/v1/reports/academic` — informe paginado y filtrado por alcance (`reports.read`).
+- `GET /api/v1/reports/academic/export` — exportación CSV UTF-8 neutralizada contra fórmulas y auditada (`reports.read` + `reports.export`).
+- Contrato y ejemplos en [docs/plans/EDU-30-academic-reports.md](../docs/plans/EDU-30-academic-reports.md).
+
 La documentación del contrato queda en `http://localhost:8000/docs`.
