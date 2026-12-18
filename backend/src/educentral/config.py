@@ -23,6 +23,7 @@ class Settings(BaseSettings):
     login_rate_limit_window_seconds: int = 300
     allowed_origins: str = "http://localhost:5173"
     max_upload_bytes: int = 2_097_152
+    logo_storage_dir: str = "storage/logos"
     ai_provider: str = "openrouter"
     ai_api_key: str | None = None
     ai_model: str | None = None
