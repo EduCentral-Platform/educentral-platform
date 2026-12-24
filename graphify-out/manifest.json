@@ -282,9 +282,9 @@
     "semantic_hash": ""
   },
   "frontend/src/index.css": {
-    "mtime": 1798149566.8547354,
-    "seen": 1798149873.6619976,
-    "ast_hash": "d9a957a4e7f5ec8077caa8cb150a4ac6",
+    "mtime": 1798151271.8464863,
+    "seen": 1798151338.096426,
+    "ast_hash": "b7f4286a00b1dffe83551ba71a6c6c6b",
     "semantic_hash": ""
   },
   "frontend/src/lib/format.test.ts": {
@@ -420,9 +420,9 @@
     "semantic_hash": ""
   },
   "frontend/src/features/home/HomePage.tsx": {
-    "mtime": 1798149599.9658442,
-    "seen": 1798149873.6602023,
-    "ast_hash": "5d48ae93a11fb17f46a7494c432dd96c",
+    "mtime": 1798151277.0197186,
+    "seen": 1798151338.0939472,
+    "ast_hash": "8ff32c99608b2969674308ff4a5ccf97",
     "semantic_hash": ""
   },
   "frontend/src/features/home/home.api.ts": {
@@ -450,15 +450,15 @@
     "semantic_hash": ""
   },
   "frontend/src/features/login/LoginPage.tsx": {
-    "mtime": 1797511756.7774014,
-    "seen": 1798148482.1014104,
-    "ast_hash": "b7a0f7874cce96f29b3c874ef037839e",
+    "mtime": 1798151283.819016,
+    "seen": 1798151338.094541,
+    "ast_hash": "26a0be6176f814161a346a5824c4ff91",
     "semantic_hash": ""
   },
   "frontend/src/features/login/login.css": {
-    "mtime": 1797424946.2421517,
-    "seen": 1798148482.1014166,
-    "ast_hash": "957b4158ad2d42cb6f53b3a41eb814b5",
+    "mtime": 1798151283.8090155,
+    "seen": 1798151338.0946584,
+    "ast_hash": "5c5894f5e097829448064dda5190d265",
     "semantic_hash": ""
   },
   "frontend/src/features/login/login.test.ts": {
@@ -801,6 +801,12 @@
     "mtime": 1798149867.3389304,
     "seen": 1798149873.6627917,
     "ast_hash": "6635ef1e2e1a940656795093cfe9b751",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/login/LoginPage.test.tsx": {
+    "mtime": 1798151283.8090155,
+    "seen": 1798151338.0945363,
+    "ast_hash": "45b57ed67dbf3f9b6557d89ecd5b1722",
     "semantic_hash": ""
   },
   "frontend/package-lock.json": {
