@@ -52,7 +52,7 @@ function Directory({ session, institution }: { session: Session; institution: st
   const [selected, setSelected] = useState<string | null | undefined>()
   const [message, setMessage] = useState('')
   const client = useQueryClient()
-  const scope = ['users', session.user_id, session.active_institution_id]
+  const scope = ['users', session.user_id, session.active_institution_id!] as const
   const list = useQuery({
     queryKey: [...scope, 'list', offset],
     queryFn: ({ signal }) => listMembers(offset, signal),
@@ -67,7 +67,7 @@ function Directory({ session, institution }: { session: Session; institution: st
   function done(text: string) {
     setSelected(undefined)
     setMessage(text)
-    void client.invalidateQueries({ queryKey: [...scope, 'list'] })
+    void client.invalidateQueries({ queryKey: scope })
     void client.invalidateQueries({ queryKey: ['users-session'] })
   }
   if (requiresLogin(list.error)) return <Navigate to="/login" replace />
@@ -180,6 +180,7 @@ export function UsersPage() {
             <Link to="/admin/usuarios" aria-current="page">
               Usuarios
             </Link>
+            {access?.roles && <Link to="/admin/roles">Roles</Link>}
             {profile && <LogoutButton token={profile.csrf_token} />}
           </nav>
           {profile && <span className="profile">{profile.full_name}</span>}
