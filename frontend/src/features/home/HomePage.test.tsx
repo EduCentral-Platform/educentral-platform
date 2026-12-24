@@ -128,3 +128,19 @@ it('limita los accesos a los permisos institucionales de la sesión', async () =
   )
   expect(screen.getByRole('link', { name: 'Panel' }).getAttribute('href')).toBe('/admin/usuarios')
 })
+
+it('habilita la configuración institucional con permisos de lectura o gestión', async () => {
+  mount(session(['institution.manage']))
+
+  await screen.findByRole('link', { name: 'Configurar institución' })
+  expect(screen.getByRole('link', { name: 'Configurar institución' }).getAttribute('href')).toBe(
+    '/admin/institucion',
+  )
+  expect(screen.getByRole('link', { name: 'Abrir panel de rectoría' }).getAttribute('href')).toBe(
+    '/admin/institucion',
+  )
+  expect(screen.getByRole('link', { name: 'Panel' }).getAttribute('href')).toBe(
+    '/admin/institucion',
+  )
+  expect(screen.queryByRole('link', { name: 'Gestionar usuarios' })).toBeNull()
+})
