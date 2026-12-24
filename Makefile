@@ -20,7 +20,7 @@ build:
 	cd frontend && npm run build
 
 graph:
-	uv run --project backend graphify update .
+	PYTHONHASHSEED=0 uv run --project backend graphify update .
 
 docker-up:
 	docker compose up --build --wait --wait-timeout 180

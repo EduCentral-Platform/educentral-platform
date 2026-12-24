@@ -572,7 +572,7 @@
   "modelo-oltp.sql": {
     "mtime": 1797424946.253821,
     "seen": 1798150117.5835226,
-    "ast_hash": "f57deeef672820469930cf4008b9b5ef",
+    "ast_hash": "",
     "semantic_hash": ""
   },
   "frontend/e2e/attendance.py": {
