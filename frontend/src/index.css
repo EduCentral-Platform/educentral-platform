@@ -1,5 +1,52 @@
 @import 'tailwindcss';
 
+@theme {
+  --color-primary: #0f294a;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #ebf1ff;
+  --color-on-primary-container: #0f294a;
+  --color-secondary: #0f766e;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #ccfbf1;
+  --color-on-secondary-container: #115e59;
+  --color-tertiary: #b45309;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #fef3c7;
+  --color-on-tertiary-container: #92400e;
+  --color-error: #b91c1c;
+  --color-on-error: #ffffff;
+  --color-error-container: #fee2e2;
+  --color-on-error-container: #991b1b;
+  --color-background: #f8fafc;
+  --color-on-background: #0f172a;
+  --color-surface: #ffffff;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f8fafc;
+  --color-surface-container: #f1f5f9;
+  --color-surface-container-high: #e2e8f0;
+  --color-surface-container-highest: #cbd5e1;
+  --color-on-surface: #0f172a;
+  --color-on-surface-variant: #475569;
+  --color-outline: #64748b;
+  --color-outline-variant: #e2e8f0;
+  --color-inverse-surface: #0f172a;
+  --color-inverse-on-surface: #f8fafc;
+}
+
+@font-face {
+  font-family: LandingInter;
+  src: url('./assets/inter-regular.woff') format('woff');
+  font-weight: 100 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: LandingInter;
+  src: url('./assets/inter-bold.woff') format('woff');
+  font-weight: 501 900;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
   font-family:
@@ -15,4 +62,74 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+}
+
+.landing-page {
+  color-scheme: light;
+  font-family:
+    LandingInter,
+    Inter,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+}
+
+.landing-hero-grid {
+  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.landing-logout > div {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.landing-logout button {
+  min-height: 44px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 8px 14px;
+  color: #0f294a;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.landing-logout button:hover {
+  background: #f8fafc;
+}
+
+.landing-logout button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.landing-logout p {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 40;
+  width: max-content;
+  max-width: 240px;
+  margin: 0;
+  border-radius: 8px;
+  background: #fee2e2;
+  padding: 8px 10px;
+  color: #991b1b;
+  font-size: 11px;
+  line-height: 1.3;
+  text-align: right;
+}
+
+@media (min-width: 640px) {
+  .landing-logout button {
+    padding: 8px 20px;
+    font-size: 14px;
+  }
 }
