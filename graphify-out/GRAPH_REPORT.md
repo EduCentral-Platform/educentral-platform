@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8d46c24e`
+- Built from commit: `1b7aefd0`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -84,15 +84,15 @@
 10. `react-router` - 21 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Fase 2 — Base de datos, migración Alembic y seed sintético` --references--> `Institution`  [INFERRED]
-  docs/plans/EDU-14-HU-001-auth-plan.md → backend/src/educentral/models/identity.py
-- `Fase 2 — Base de datos, migración Alembic y seed sintético` --references--> `User`  [INFERRED]
-  docs/plans/EDU-14-HU-001-auth-plan.md → backend/src/educentral/models/identity.py
-- `Fase 3 — Capas de Dominio, Repositorios, Servicios y Routers (ADR-001)` --references--> `EffectiveGrant`  [INFERRED]
-  docs/plans/EDU-14-HU-001-auth-plan.md → backend/src/educentral/domain/auth.py
+- `Fase 3 — Capas de Dominio, Repositorios, Servicios y Routers (ADR-001)` --references--> `get_db()`  [INFERRED]
+  docs/plans/EDU-14-HU-001-auth-plan.md → backend/src/educentral/api/deps.py
 - `Fase 1 — Dependencias, configuración y núcleo transversal (Backend)` --references--> `AppError`  [INFERRED]
   docs/plans/EDU-14-HU-001-auth-plan.md → backend/src/educentral/core/errors.py
-- `Fase 2 — Base de datos, migración Alembic y seed sintético` --references--> `AuthSession`  [INFERRED]
+- `Fase 1 — Dependencias, configuración y núcleo transversal (Backend)` --references--> `RequestIDMiddleware`  [INFERRED]
+  docs/plans/EDU-14-HU-001-auth-plan.md → backend/src/educentral/core/middleware.py
+- `Fase 3 — Capas de Dominio, Repositorios, Servicios y Routers (ADR-001)` --references--> `EffectiveGrant`  [INFERRED]
+  docs/plans/EDU-14-HU-001-auth-plan.md → backend/src/educentral/domain/auth.py
+- `Fase 2 — Base de datos, migración Alembic y seed sintético` --references--> `Institution`  [INFERRED]
   docs/plans/EDU-14-HU-001-auth-plan.md → backend/src/educentral/models/identity.py
 
 ## Import Cycles
@@ -280,8 +280,8 @@ Nodes (11): dependencies, @hookform/resolvers@^7.0.16, react@^19.3.1, react-dom@
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `AuthService` connect `auth_service.py` to `routes/auth.py`, `test_auth_api.py`, `routes/roles.py`, `security.py`, `LoginRateLimiter`, `auth_service.py`, `get_role_service`, `routes/students.py`?**
-  _High betweenness centrality (0.032) - this node is a cross-community bridge._
+- **Why does `Settings` connect `routes/auth.py` to `test_students.py`, `test_auth_api.py`, `routes/roles.py`, `auth_service.py`, `get_role_service`, `auth_service.py`, `seed.py`, `main.py`, `.effective_cookie_secure`?**
+  _High betweenness centrality (0.031) - this node is a cross-community bridge._
 - **Are the 20 inferred relationships involving `Settings` (e.g. with `get_app_settings()` and `get_auth_service()`) actually correct?**
   _`Settings` has 20 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `educentral-api` to the rest of the system?**
@@ -289,7 +289,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `routes/auth.py` be split into smaller, more focused modules?**
   _Cohesion score 0.0822746521476104 - nodes in this community are weakly interconnected._
 - **Why does `AppError` connect `routes/students.py` to `role_service.py`, `errors.py`, `routes/roles.py`, `security.py`, `auth_service.py`, `get_role_service`, `auth_service.py`, `pytest`, `3. Fases de Implementación`?**
-  _High betweenness centrality (0.029) - this node is a cross-community bridge._
+  _High betweenness centrality (0.028) - this node is a cross-community bridge._
 - **Are the 8 inferred relationships involving `AppError` (e.g. with `StudentRepository` and `AuthService`) actually correct?**
   _`AppError` has 8 INFERRED edges - model-reasoned connections that need verification._
 - **Should `test_auth_api.py` be split into smaller, more focused modules?**
