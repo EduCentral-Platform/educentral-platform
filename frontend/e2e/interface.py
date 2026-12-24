@@ -6,6 +6,7 @@ EDU_CHROME optionally points to a Chromium executable.
 
 from argparse import ArgumentParser
 from os import getenv
+from pathlib import Path
 from urllib.parse import urlsplit
 from uuid import uuid4
 
@@ -110,7 +111,14 @@ def exercise(browser, base, flow, width):
 
     page.route("**/*", intercept)
     page.goto(base + paths[flow])
+
+    def capture():
+        if folder := getenv("EDU_SHOTS"):
+            page.screenshot(path=Path(folder) / f"{flow}-{width}.png", full_page=True)
+
     if flow == "login":
+        expect(page.get_by_label("Correo institucional")).to_be_visible()
+        capture()
         page.get_by_label("Correo institucional").fill("a@example.invalid")
         page.get_by_label("Contraseña", exact=True).fill(uuid4().hex)
         submit = page.locator('button[type="submit"]')
@@ -121,6 +129,7 @@ def exercise(browser, base, flow, width):
         assert len(writes) == 2
     elif flow == "catalog":
         expect(page.get_by_text("Grupo de prueba", exact=True)).to_be_visible()
+        capture()
         page.get_by_text("+ Crear").click()
         page.get_by_text("Guardar").click()
         expect(page.get_by_text("Escribe un nombre.")).to_be_visible()
@@ -138,6 +147,7 @@ def exercise(browser, base, flow, width):
         save.click()
         expect(page.get_by_text("Notas guardadas: 1")).to_be_visible()
         assert len(writes) == 1
+        capture()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     institution = second
     page.reload()
