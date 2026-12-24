@@ -16,7 +16,7 @@ const stack: readonly string[] = [
 
 export function HomePage(): ReactElement {
   const health = useHealthQuery()
-  const { access } = useUsersSession()
+  const { profile, access } = useUsersSession()
   const apiStatus: string = health.isSuccess
     ? health.data.status
     : health.isError
@@ -45,6 +45,14 @@ export function HomePage(): ReactElement {
         </Link>
       )}
 
+      {profile?.effective_grants.some((g) => g.permission_code === 'sessions.read') && (
+        <Link
+          className="w-fit rounded-lg bg-white px-5 py-3 font-semibold text-slate-950"
+          to="/admin/sesiones"
+        >
+          Planificar sesiones →
+        </Link>
+      )}
       {access?.users && (
         <Link
           className="w-fit rounded-lg bg-white px-5 py-3 font-semibold text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
