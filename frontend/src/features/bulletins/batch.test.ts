@@ -1,5 +1,5 @@
 import { it, expect, vi } from 'vitest'
-import { issue } from './batch'
+import { issue, type Result } from './batch'
 it('evita duplicados, informa fallos parciales y detiene el lote al perder autorización', async () => {
   const request = vi
     .spyOn(globalThis, 'fetch')
@@ -12,17 +12,17 @@ it('evita duplicados, informa fallos parciales y detiene el lote al perder autor
     )
     .mockResolvedValueOnce(new Response(null, { status: 409 }))
     .mockResolvedValueOnce(new Response(null, { status: 403 }))
-  const progress = vi.fn()
+  const progress = vi.fn<(rows: Result[]) => void>()
   try {
     await expect(
       issue(['a', 'a', 'b', 'c', 'd'], 'r', {}, new AbortController().signal, progress),
     ).rejects.toMatchObject({ status: 403 })
     expect(request).toHaveBeenCalledTimes(3)
-    expect(progress).toHaveBeenLastCalledWith([
-      expect.objectContaining({ member: 'a', pdf: expect.any(String) }),
-      expect.objectContaining({ member: 'b', error: expect.any(String) }),
-      expect.objectContaining({ member: 'c', error: expect.any(String) }),
-    ])
+    const items = progress.mock.calls.at(-1)?.[0]
+    expect(items?.map((item) => item.member)).toEqual(['a', 'b', 'c'])
+    expect(items?.[0].pdf).toBeTruthy()
+    expect(items?.[1].error).toContain('Conflicto')
+    expect(items?.[2].error).toContain('permiso')
   } finally {
     request.mockRestore()
   }
