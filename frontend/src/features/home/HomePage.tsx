@@ -71,6 +71,14 @@ export function HomePage(): ReactElement {
         </Link>
       )}
 
+      {profile?.effective_grants.some((g) => g.permission_code === 'reports.read') && (
+        <Link
+          className="w-fit rounded-lg bg-white px-5 py-3 font-semibold text-slate-950"
+          to="/informes"
+        >
+          Informes académicos →
+        </Link>
+      )}
       <section className="grid gap-4 sm:grid-cols-2">
         <article className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
           <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-400">
