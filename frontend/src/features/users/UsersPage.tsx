@@ -1,3 +1,4 @@
+import { filterMembers } from './users.types'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { Link, Navigate } from 'react-router'
@@ -48,6 +49,8 @@ function Notice({
 }
 
 function Directory({ session, institution }: { session: Session; institution: string }) {
+  const [search, setSearch] = useState('')
+  const [status, setStatus] = useState('')
   const [offset, setOffset] = useState(0)
   const [selected, setSelected] = useState<string | null | undefined>()
   const [message, setMessage] = useState('')
@@ -84,8 +87,36 @@ function Directory({ session, institution }: { session: Session; institution: st
       />
     )
   if (!page) return <p role="status">Cargando usuarios…</p>
+  const visible = filterMembers(page.items, search, status)
   return (
     <>
+      <fieldset className="my-4 flex flex-wrap gap-4">
+        <legend>Filtrar esta página</legend>
+        <label>
+          Nombre o correo
+          <input
+            className="block rounded border p-2"
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </label>
+        <label>
+          Membresía
+          <select
+            className="block rounded border p-2"
+            value={status}
+            onChange={(e) => setStatus(e.target.value)}
+          >
+            <option value="">Todas</option>
+            <option value="active">Activa</option>
+            <option value="inactive">Inactiva</option>
+          </select>
+        </label>
+      </fieldset>
+      {page.items.length > 0 && !visible.length && (
+        <p role="status">Sin coincidencias en esta página.</p>
+      )}
       <div className="directory-tools">
         <strong>
           {page.total} {page.total === 1 ? 'usuario' : 'usuarios'}
@@ -110,7 +141,7 @@ function Directory({ session, institution }: { session: Session; institution: st
         />
       ) : (
         <ul>
-          {page.items.map((member, i) => (
+          {visible.map((member, i) => (
             <li key={member.id}>
               <button className="member-row" onClick={() => open(member.id)}>
                 <span className="number">{String(offset + i + 1).padStart(2, '0')}</span>
