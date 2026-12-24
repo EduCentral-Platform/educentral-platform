@@ -92,8 +92,8 @@ function Sheet({
         )
       return result.affected_count
     },
-    onSuccess: async () => {
-      reset()
+    onSuccess: async (_count, values) => {
+      reset(values)
       await client.invalidateQueries({ queryKey: key })
     },
   })
