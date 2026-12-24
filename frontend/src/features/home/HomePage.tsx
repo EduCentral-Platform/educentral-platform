@@ -36,14 +36,6 @@ export function HomePage(): ReactElement {
         </p>
       </section>
 
-      {profile?.effective_grants.some((g) => g.permission_code === 'catalog.read') && (
-        <Link
-          className="w-fit rounded-lg bg-white px-5 py-3 font-semibold text-slate-950"
-          to="/admin/cierres"
-        >
-          Cierre de periodos →
-        </Link>
-      )}
       {access?.roles && (
         <Link
           className="w-fit rounded-lg bg-white px-5 py-3 font-semibold text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
@@ -70,6 +62,14 @@ export function HomePage(): ReactElement {
         </Link>
       )}
 
+      {profile?.effective_grants.some((g) => g.permission_code === 'catalog.read') && (
+        <Link
+          className="w-fit rounded-lg bg-white px-5 py-3 font-semibold text-slate-950"
+          to="/admin/cierres"
+        >
+          Cierre de periodos →
+        </Link>
+      )}
       {(access?.assignmentsRead || access?.assignmentsManage) && (
         <Link
           className="w-fit rounded-lg bg-white px-5 py-3 font-semibold text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
