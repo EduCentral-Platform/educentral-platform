@@ -48,6 +48,14 @@ export function HomePage(): ReactElement {
       {profile?.effective_grants.some((g) => g.permission_code === 'sessions.read') && (
         <Link
           className="w-fit rounded-lg bg-white px-5 py-3 font-semibold text-slate-950"
+          to="/agenda"
+        >
+          Agenda semanal →
+        </Link>
+      )}
+      {profile?.effective_grants.some((g) => g.permission_code === 'sessions.read') && (
+        <Link
+          className="w-fit rounded-lg bg-white px-5 py-3 font-semibold text-slate-950"
           to="/admin/sesiones"
         >
           Planificar sesiones →

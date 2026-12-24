@@ -34,6 +34,12 @@ const routes: RouteObject[] = [
     },
   },
   {
+    path: '/agenda',
+    lazy: async () => ({
+      Component: (await import('./features/calendar/CalendarPage')).CalendarPage,
+    }),
+  },
+  {
     path: '/admin/asignaciones',
     lazy: async () => {
       const { AssignmentsPage } = await import('./features/assignments/AssignmentsPage')
