@@ -43,11 +43,15 @@ const routes: RouteObject[] = [
   },
   {
     path: '/',
-    element: <Layout />,
-    children: [
-      { index: true, element: <HomePage /> },
-      { path: '*', element: <NotFoundPage /> },
-    ],
+    element: <HomePage />,
+  },
+  {
+    path: '*',
+    element: (
+      <Layout>
+        <NotFoundPage />
+      </Layout>
+    ),
   },
 ]
 

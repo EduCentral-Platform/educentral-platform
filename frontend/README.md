@@ -15,6 +15,14 @@ npm run build
 
 El servidor de desarrollo expone `/api` hacia `http://localhost:8000`.
 
+## Landing pública
+
+La portada en `/` adapta el diseño institucional claro con React, Tailwind CSS y los recursos locales de EduCentral (sin CDN externos). Incluye navegación por anclas, vista previa sintética con el formato regional, cuatro módulos, perfiles de usuario, llamado a la acción y footer.
+
+Los enlaces internos usan rutas reales: la sesión anónima conduce a `/login`; con una sesión activa se muestran accesos condicionales a `/admin/roles`, `/admin/usuarios` y `/admin/asignaciones` según los permisos institucionales, además del cierre de sesión. El estado del servicio se consulta con `/health`.
+
+Las pruebas de la portada están en `src/features/home/HomePage.test.tsx` y cubren el contenido, los CTA anónimos y los accesos condicionales por permisos.
+
 ## Inicio de sesión
 
 Con la API activa en el puerto 8000, ejecuta `npm ci` y `npm run dev` desde
