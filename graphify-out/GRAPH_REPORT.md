@@ -1,7 +1,7 @@
 # Graph Report - educentral-platform  (2026-12-24)
 
 ## Corpus Check
-- 130 files · ~49,011 words
+- 130 files · ~49,022 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 17 file(s) not represented in the graph (top: (none) 11, .woff 2, .example 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `6c878380`
+- Built from commit: `3b643c23`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -71,8 +71,8 @@
 ## God Nodes (most connected - your core abstractions)
 1. `isApiError()` - 34 edges
 2. `Settings` - 33 edges
-3. `AuthService` - 33 edges
-4. `AppError` - 33 edges
+3. `AppError` - 33 edges
+4. `AuthService` - 33 edges
 5. `set_tenant_context()` - 27 edges
 6. `Base` - 24 edges
 7. `StudentRepository` - 22 edges
@@ -81,15 +81,15 @@
 10. `get_auth_service()` - 20 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `Fase 3 — Capas de Dominio, Repositorios, Servicios y Routers (ADR-001)` --references--> `EffectiveGrant`  [INFERRED]
+  docs/plans/EDU-14-HU-001-auth-plan.md → backend/src/educentral/domain/auth.py
+- `Fase 1 — Dependencias, configuración y núcleo transversal (Backend)` --references--> `AppError`  [INFERRED]
+  docs/plans/EDU-14-HU-001-auth-plan.md → backend/src/educentral/core/errors.py
+- `Fase 2 — Base de datos, migración Alembic y seed sintético` --references--> `AuthSession`  [INFERRED]
+  docs/plans/EDU-14-HU-001-auth-plan.md → backend/src/educentral/models/identity.py
 - `Fase 2 — Base de datos, migración Alembic y seed sintético` --references--> `Institution`  [INFERRED]
   docs/plans/EDU-14-HU-001-auth-plan.md → backend/src/educentral/models/identity.py
 - `Fase 2 — Base de datos, migración Alembic y seed sintético` --references--> `Permission`  [INFERRED]
-  docs/plans/EDU-14-HU-001-auth-plan.md → backend/src/educentral/models/identity.py
-- `Fase 2 — Base de datos, migración Alembic y seed sintético` --references--> `RolePermission`  [INFERRED]
-  docs/plans/EDU-14-HU-001-auth-plan.md → backend/src/educentral/models/identity.py
-- `Fase 3 — Capas de Dominio, Repositorios, Servicios y Routers (ADR-001)` --references--> `EffectiveGrant`  [INFERRED]
-  docs/plans/EDU-14-HU-001-auth-plan.md → backend/src/educentral/domain/auth.py
-- `Fase 2 — Base de datos, migración Alembic y seed sintético` --references--> `AuthSession`  [INFERRED]
   docs/plans/EDU-14-HU-001-auth-plan.md → backend/src/educentral/models/identity.py
 
 ## Import Cycles
@@ -274,16 +274,16 @@ Nodes (15): devDependencies, eslint@^10.17.0, tailwindcss@^4.3.5, @testing-libra
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `AppError` connect `routes/students.py` to `errors.py`, `routes/roles.py`, `Settings`, `.switch_institution`, `pytest`, `role_service.py`, `3. Fases de Implementación`?**
-  _High betweenness centrality (0.028) - this node is a cross-community bridge._
+  _High betweenness centrality (0.026) - this node is a cross-community bridge._
 - **Are the 20 inferred relationships involving `Settings` (e.g. with `get_app_settings()` and `get_auth_service()`) actually correct?**
   _`Settings` has 20 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `educentral-api` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Settings` be split into smaller, more focused modules?**
   _Cohesion score 0.09523809523809523 - nodes in this community are weakly interconnected._
-- **Why does `AuthService` connect `.switch_institution` to `Settings`, `test_auth_api.py`, `routes/roles.py`, `LoginRateLimiter`, `AuthRepository`, `Settings`, `routes/students.py`?**
-  _High betweenness centrality (0.026) - this node is a cross-community bridge._
-- **Are the 15 inferred relationships involving `AuthService` (e.g. with `get_csrf()` and `get_me()`) actually correct?**
-  _`AuthService` has 15 INFERRED edges - model-reasoned connections that need verification._
+- **Why does `set_tenant_context()` connect `set_tenant_context` to `provision_team.py`, `test_organization.py`, `AuthRepository`, `Settings`, `routes/students.py`, `pytest`, `seed.py`, `role_service.py`, `uuid`?**
+  _High betweenness centrality (0.018) - this node is a cross-community bridge._
+- **Are the 8 inferred relationships involving `AppError` (e.g. with `StudentRepository` and `AuthService`) actually correct?**
+  _`AppError` has 8 INFERRED edges - model-reasoned connections that need verification._
 - **Should `provision_team.py` be split into smaller, more focused modules?**
   _Cohesion score 0.14619883040935672 - nodes in this community are weakly interconnected._
