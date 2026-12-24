@@ -53,6 +53,14 @@ export function HomePage(): ReactElement {
           Planificar sesiones →
         </Link>
       )}
+      {profile?.effective_grants.some((g) => g.permission_code === 'grades.read') && (
+        <Link
+          className="w-fit rounded-lg bg-white px-5 py-3 font-semibold text-slate-950"
+          to="/docente/notas"
+        >
+          Registrar notas →
+        </Link>
+      )}
       {access?.users && (
         <Link
           className="w-fit rounded-lg bg-white px-5 py-3 font-semibold text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
