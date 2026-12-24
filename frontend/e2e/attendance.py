@@ -69,7 +69,10 @@ def capture(page, name):
 
 
 with sync_playwright() as p:
-    browser = p.chromium.launch(channel="chrome")
+    chrome = os.getenv("EDU_CHROME")
+    browser = (
+        p.chromium.launch(executable_path=chrome) if chrome else p.chromium.launch(channel="chrome")
+    )
     tab = browser.new_page()
     tab.route("**/api/v1/**", intercept)
     tab.goto(url)
