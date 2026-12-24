@@ -121,10 +121,10 @@ function LogoMark(): ReactElement {
       aria-hidden="true"
       className="size-8 shrink-0"
     >
-      <g stroke="#0F294A" fill="none" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round">
+      <g stroke="#111111" fill="none" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round">
         <path d="M54 88L10 64 77 27Q85 22 93 27L136 50 106 67A30 30 0 1 0 114 90L161 64M156 68V113M36 101V116Q36 124 44 128L78 146Q85 150 93 146L128 127Q134 123 134 115V101" />
       </g>
-      <circle cx="85" cy="86" r="11" fill="#0F766E" />
+      <circle cx="85" cy="86" r="11" fill="#111111" />
     </svg>
   )
 }
@@ -237,7 +237,7 @@ export function HomePage(): ReactElement {
             className="inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
           >
             <LogoMark />
-            <span className="text-lg font-semibold tracking-[-0.01em] text-primary">
+            <span className="text-lg font-semibold tracking-[-0.01em] text-on-surface">
               EduCentral
             </span>
           </Link>
@@ -277,7 +277,7 @@ export function HomePage(): ReactElement {
             ) : (
               <Link
                 to="/login"
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-on-primary transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:gap-2 sm:px-5 sm:text-sm"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-on-surface px-3 py-2 text-xs font-semibold text-on-primary transition-colors hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:gap-2 sm:px-5 sm:text-sm"
               >
                 <span>Iniciar sesión</span>
                 <Icon name="arrow-right" className="hidden size-[18px] sm:block" />

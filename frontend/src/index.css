@@ -1,36 +1,36 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-primary: #0f294a;
+  --color-primary: #090e3f;
   --color-on-primary: #ffffff;
-  --color-primary-container: #ebf1ff;
-  --color-on-primary-container: #0f294a;
-  --color-secondary: #0f766e;
+  --color-primary-container: #eceef6;
+  --color-on-primary-container: #090e3f;
+  --color-secondary: #171717;
   --color-on-secondary: #ffffff;
-  --color-secondary-container: #ccfbf1;
-  --color-on-secondary-container: #115e59;
-  --color-tertiary: #b45309;
+  --color-secondary-container: #f1f1f2;
+  --color-on-secondary-container: #171717;
+  --color-tertiary: #535353;
   --color-on-tertiary: #ffffff;
-  --color-tertiary-container: #fef3c7;
-  --color-on-tertiary-container: #92400e;
-  --color-error: #b91c1c;
+  --color-tertiary-container: #f1f1f2;
+  --color-on-tertiary-container: #535353;
+  --color-error: #a4322b;
   --color-on-error: #ffffff;
-  --color-error-container: #fee2e2;
-  --color-on-error-container: #991b1b;
-  --color-background: #f8fafc;
-  --color-on-background: #0f172a;
+  --color-error-container: #fbeae9;
+  --color-on-error-container: #a4322b;
+  --color-background: #ffffff;
+  --color-on-background: #111111;
   --color-surface: #ffffff;
   --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #f8fafc;
-  --color-surface-container: #f1f5f9;
-  --color-surface-container-high: #e2e8f0;
-  --color-surface-container-highest: #cbd5e1;
-  --color-on-surface: #0f172a;
-  --color-on-surface-variant: #475569;
-  --color-outline: #64748b;
-  --color-outline-variant: #e2e8f0;
-  --color-inverse-surface: #0f172a;
-  --color-inverse-on-surface: #f8fafc;
+  --color-surface-container-low: #f7f7f8;
+  --color-surface-container: #f1f1f2;
+  --color-surface-container-high: #e6e6e8;
+  --color-surface-container-highest: #d9d9d9;
+  --color-on-surface: #111111;
+  --color-on-surface-variant: #535353;
+  --color-outline: #828282;
+  --color-outline-variant: #d9d9d9;
+  --color-inverse-surface: #171717;
+  --color-inverse-on-surface: #ffffff;
 }
 
 @font-face {
@@ -77,7 +77,7 @@ body {
 }
 
 .landing-hero-grid {
-  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-image: radial-gradient(#d9d9d9 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -91,18 +91,18 @@ body {
 
 .landing-logout button {
   min-height: 44px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #d9d9d9;
   border-radius: 8px;
   background: #ffffff;
   padding: 8px 14px;
-  color: #0f294a;
+  color: #090e3f;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
 }
 
 .landing-logout button:hover {
-  background: #f8fafc;
+  background: #f7f7f8;
 }
 
 .landing-logout button:disabled {
@@ -119,9 +119,9 @@ body {
   max-width: 240px;
   margin: 0;
   border-radius: 8px;
-  background: #fee2e2;
+  background: #fbeae9;
   padding: 8px 10px;
-  color: #991b1b;
+  color: #a4322b;
   font-size: 11px;
   line-height: 1.3;
   text-align: right;
