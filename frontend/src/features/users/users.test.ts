@@ -1,7 +1,14 @@
 import { listRoles } from '../roles/roles'
 import { afterEach, expect, it, vi } from 'vitest'
 import { ApiError } from '../../lib/api/apiClient'
-import { accessFor, createSchema, linkSchema, selectionSchema, type Session } from './users.types'
+import {
+  filterMembers,
+  accessFor,
+  createSchema,
+  linkSchema,
+  selectionSchema,
+  type Session,
+} from './users.types'
 import { errorText, listMembers, membershipActions, requiresLogin } from './users.api'
 
 it('solo redirige al login ante un 401 confirmado', () => {
@@ -144,4 +151,18 @@ it('usa la membresía, cookies y CSRF para las escrituras del contrato EDU-10', 
     expect(init?.credentials).toBe('include')
     expect(new Headers(init?.headers).get('X-CSRF-Token')).toBe(token)
   }
+})
+
+it('combina estado y búsqueda local sin alterar el directorio', () => {
+  const member = {
+    id,
+    user_id: id,
+    full_name: 'Prueba',
+    email: 'demo@example.invalid',
+    role_ids: [],
+    status: 'active' as const,
+  }
+  expect(filterMembers([member], ' PRU ', 'active')).toEqual([member])
+  expect(filterMembers([member], 'demo', 'inactive')).toEqual([])
+  expect(filterMembers([member], 'demo', '')).toEqual([member])
 })
