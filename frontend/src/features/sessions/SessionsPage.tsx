@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
@@ -27,6 +27,11 @@ export function SessionsPage() {
 }
 function Planner({ profile, scope }: { profile: Session; scope: string }) {
   const manage = profile.effective_grants.some((g) => g.permission_code === 'sessions.manage')
+  const [now, setNow] = useState(Date.now)
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(Date.now()), 60000)
+    return () => window.clearInterval(timer)
+  }, [])
   const [late, setLate] = useState(false)
   const [target, setTarget] = useState<Lesson>()
   const {
@@ -68,7 +73,7 @@ function Planner({ profile, scope }: { profile: Session; scope: string }) {
       await client.invalidateQueries({ queryKey: key })
     },
   })
-  const visible = sessions.data?.filter((s) => !late || overdue(s, Date.now()))
+  const visible = sessions.data?.filter((s) => !late || overdue(s, now))
   return (
     <>
       {manage &&
@@ -158,7 +163,7 @@ function Planner({ profile, scope }: { profile: Session; scope: string }) {
                 </strong>{' '}
                 · {s.assignment_id.slice(0, 8)}
                 <p>
-                  {overdue(s, Date.now())
+                  {overdue(s, now)
                     ? 'Vencida'
                     : { scheduled: 'Programada', completed: 'Completada', cancelled: 'Cancelada' }[
                         s.status
