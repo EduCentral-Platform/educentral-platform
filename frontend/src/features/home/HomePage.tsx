@@ -101,6 +101,14 @@ export function HomePage(): ReactElement {
         </article>
       </section>
 
+      {profile?.effective_grants.some((g) => g.permission_code === 'bulletins.issue') && (
+        <Link
+          className="w-fit rounded-lg bg-white px-5 py-3 font-semibold text-slate-950"
+          to="/boletines"
+        >
+          Emitir boletines →
+        </Link>
+      )}
       <section className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
         <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-400">
           Stack aprobado
