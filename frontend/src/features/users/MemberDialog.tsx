@@ -1,17 +1,17 @@
-import { useQuery, useQueryClient, type QueryKey } from '@tanstack/react-query'
+import { rolesQuery, type Role } from '../roles/roles'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { isApiError } from '../../lib/api/apiClient'
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { Navigate } from 'react-router'
-import { getMember, listRoles, errorText, membershipActions, requiresLogin } from './users.api'
+import { getMember, errorText, membershipActions, requiresLogin } from './users.api'
 import {
   createSchema,
   linkSchema,
   selectionSchema,
   type Member,
-  type Role,
   type Registration,
 } from './users.types'
 
@@ -98,20 +98,29 @@ function RolesForm({
   roles: Role[]
   save: (ids: string[]) => void
 }) {
-  const [ids, setIds] = useState(member.role_ids)
+  const {
+    control,
+    setValue,
+    handleSubmit,
+    formState: { isValid, errors },
+  } = useForm({
+    resolver: zodResolver(z.object({ role_ids: selectionSchema })),
+    defaultValues: { role_ids: member.role_ids },
+    mode: 'onChange',
+  })
+  const ids = useWatch({ control, name: 'role_ids' })
   const changed =
     ids.length !== member.role_ids.length || ids.some((id) => !member.role_ids.includes(id))
-  const result = selectionSchema.safeParse(ids)
-  function submit(event: FormEvent) {
-    event.preventDefault()
-    if (result.success && changed) save(result.data)
-  }
+  const submit = handleSubmit(({ role_ids }) => {
+    if (changed && (role_ids.length || window.confirm('¿Dejar la membresía sin roles?')))
+      save(role_ids)
+  })
   if (member.role_ids.some((id) => !roles.some((role) => role.id === id)))
     return (
       <p role="alert">Faltan roles en el catálogo. No se pueden reemplazar las asignaciones.</p>
     )
   return (
-    <form onSubmit={submit}>
+    <form onSubmit={(event) => void submit(event)}>
       <fieldset>
         <legend>Roles en esta institución</legend>
         {roles.length === 0 && <p>No hay roles disponibles.</p>}
@@ -124,7 +133,11 @@ function RolesForm({
                 checked={ids.includes(role.id)}
                 disabled={role.status === 'inactive'}
                 onChange={(e) =>
-                  setIds(e.target.checked ? [...ids, role.id] : ids.filter((id) => id !== role.id))
+                  setValue(
+                    'role_ids',
+                    e.target.checked ? [...ids, role.id] : ids.filter((id) => id !== role.id),
+                    { shouldValidate: true },
+                  )
                 }
               />
               {role.name}
@@ -132,15 +145,15 @@ function RolesForm({
             </label>
           ))}
       </fieldset>
-      {!result.success && <p role="alert">{result.error.issues[0].message}</p>}
+      {errors.role_ids && <p role="alert">{errors.role_ids.message}</p>}
       {changed && !ids.length && <p>Al guardar, la membresía quedará sin roles.</p>}
-      <button disabled={!changed || !result.success}>Guardar roles</button>
+      <button disabled={!changed || !isValid}>Guardar roles</button>
     </form>
   )
 }
 
 type DialogProps = {
-  scope: QueryKey
+  scope: readonly [string, string, string]
   memberId: string | null
   institution: string
   canReadRoles: boolean
@@ -166,6 +179,9 @@ export function MemberDialog({
   const [failure, setFailure] = useState('')
   const [expired, setExpired] = useState(false)
   const actions = membershipActions(token)
+  const replace = useMutation({
+    mutationFn: ({ id, ids }: { id: string; ids: string[] }) => actions.replaceRoles(id, ids),
+  })
   useEffect(() => {
     const element = dialog.current!
     element.showModal()
@@ -179,8 +195,7 @@ export function MemberDialog({
     retry: false,
   })
   const catalog = useQuery({
-    queryKey: [...scope, 'roles'],
-    queryFn: ({ signal }) => listRoles(signal),
+    ...rolesQuery(scope[1], scope[2]),
     enabled: !!memberId && canReadRoles,
     gcTime: 0,
     retry: false,
@@ -277,7 +292,10 @@ export function MemberDialog({
                     roles={catalog.data}
                     member={member}
                     save={(ids) =>
-                      void run(() => actions.replaceRoles(member.id, ids), 'Roles actualizados.')
+                      void run(
+                        () => replace.mutateAsync({ id: member.id, ids }),
+                        'Roles actualizados.',
+                      )
                     }
                   />
                 )}

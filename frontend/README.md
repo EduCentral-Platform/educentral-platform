@@ -26,3 +26,21 @@ En producción publica esa ruta bajo el mismo origen que la aplicación.
 El cliente envía cookies y obtiene un token nuevo de `GET /auth/csrf` antes de
 `POST /auth/login`. La sesión se confirma con `GET /auth/me`. El cierre usa
 `POST /auth/logout` con el token de sesión. Nunca pongas credenciales en variables VITE.
+
+## Roles y permisos · EDU-16 / EDU-50
+
+Abre `/admin/roles` con una sesión activa que tenga `roles.manage` institucional.
+El listado y la matriz usan los arreglos de `GET /roles` y `GET /permissions`.
+La institución y el token CSRF proceden de la sesión. Los roles base, inactivos
+o con concesiones que el actor no puede delegar quedan en modo de consulta.
+
+Para asignar varios roles, abre **Gestionar roles de usuarios** con
+`users.manage` y selecciona una membresía. El guardado reemplaza el conjunto
+completo mediante `PUT /users/{id}/roles`. Requiere el servicio de usuarios.
+
+Ejecuta `npm test` para los casos de permisos, validación y errores. Con Vite
+activo, Chrome y Playwright para Python, ejecuta `python3 e2e/roles.py`.
+El recorrido simula las respuestas de `/api/v1/` con datos ficticios. Usa
+`EDU_URL` para cambiar la URL de Vite y `EDU_SHOTS` para guardar las capturas.
+La prueba real de CP02 requiere verificar los permisos resultantes de la
+asignación y el aislamiento entre instituciones en el entorno compartido.
