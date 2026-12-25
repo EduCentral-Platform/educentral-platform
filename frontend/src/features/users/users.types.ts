@@ -51,6 +51,8 @@ export function accessFor(session: Session) {
     assignmentsRead: allows('assignments.read') || allows('assignments.manage'),
     assignmentsManage: allows('assignments.manage'),
     catalogRead: allows('catalog.read'),
+    institutionRead: allows('institution.read') || allows('institution.manage'),
+    institutionManage: allows('institution.manage'),
   }
 }
 
