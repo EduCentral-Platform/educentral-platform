@@ -114,6 +114,8 @@ docker compose ps
 curl --fail http://127.0.0.1:8000/api/v1/health
 ```
 
+El mismo arranque se puede lanzar con `make docker-up` y detener con `make docker-down`.
+
 - SPA en [http://127.0.0.1:5173](http://127.0.0.1:5173).
 - Documentación de la API en [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
 
@@ -131,7 +133,7 @@ El healthcheck confirma que la API puede consultar PostgreSQL. Para detener el e
 | Pruebas frontend | `cd frontend && npm run test`                | Sí  |
 | Build frontend   | `cd frontend && npm run build`               | Sí  |
 
-Atajos: `make install`, `make lint`, `make format`, `make test`, `make build`.
+Atajos: `make install`, `make lint`, `make format`, `make test`, `make build`, `make docker-up`, `make docker-down`.
 
 Las versiones se fijan en `backend/uv.lock` y `frontend/package-lock.json`. No se instala una versión distinta sin actualizar el lockfile, el README y el PR.
 
@@ -159,6 +161,20 @@ Se copian desde `.env.example` a `.env`. El archivo `.env` está ignorado por Gi
 | `ALLOWED_ORIGINS`                       | Orígenes CORS permitidos                         |
 | `MAX_UPLOAD_BYTES`                      | Límite de subida del logo                        |
 | `AI_PROVIDER`, `AI_API_KEY`, `AI_MODEL` | Asistente IA con OpenRouter                      |
+
+## Graphify (grafo del código)
+
+El repositorio incluye el grafo de conocimiento generado por [Graphify](https://github.com/Graphify-Labs/graphify) (`graphifyy`, Apache-2.0), fijado como dependencia de desarrollo en `backend/pyproject.toml`. El grafo se construye con AST local (sin LLM ni costo de API) y queda en `graphify-out/`: `graph.json`, `GRAPH_REPORT.md`, `graph.html` (interactivo) y `manifest.json`. La caché (`graphify-out/cache/`) está ignorada por Git.
+
+```bash
+make graph                                                  # regenera el grafo (graphify update .)
+uv run --project backend graphify query "how does the health endpoint work"
+uv run --project backend graphify explain "health"
+uv run --project backend graphify path "App" "health"
+uv run --project backend graphify def health
+```
+
+Regla de equipo: después de modificar código, ejecuta `make graph` y commitea los artefactos del grafo junto con el cambio. Nunca edites archivos dentro de `graphify-out/` a mano. Detalle completo en el portal: `/docs/ingenieria/graphify/`.
 
 ## Estado
 
