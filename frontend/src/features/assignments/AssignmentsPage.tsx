@@ -19,7 +19,7 @@ import { useAssignmentsSession } from './useAssignmentsSession'
 import { assignmentCreateSchema, type Assignment, type AssignmentCreate } from './assignments.types'
 import './assignments.css'
 
-const formSchema = assignmentCreateSchema.extend({ end_date: z.iso.date().or(z.literal('')) })
+const formSchema = assignmentCreateSchema.safeExtend({ end_date: z.iso.date().or(z.literal('')) })
 type FormValues = z.infer<typeof formSchema>
 const now = new Date()
 const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
