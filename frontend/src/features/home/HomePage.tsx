@@ -224,6 +224,9 @@ export function HomePage(): ReactElement {
     (g) => g.permission_code === 'sessions.read',
   )
   const canViewReports = profile?.effective_grants.some((g) => g.permission_code === 'reports.read')
+  const canIssueBulletins = profile?.effective_grants.some(
+    (g) => g.permission_code === 'bulletins.issue',
+  )
   const primaryPanel = panelPath(access)
   const panel =
     primaryPanel !== '/login'
@@ -232,7 +235,9 @@ export function HomePage(): ReactElement {
         ? '/admin/sesiones'
         : canViewReports
           ? '/informes'
-          : '/login'
+          : canIssueBulletins
+            ? '/boletines'
+            : '/login'
   const hasAdminAccess = panel !== '/login'
   const apiStatus = health.isSuccess
     ? serviceLabel.success
@@ -432,6 +437,11 @@ export function HomePage(): ReactElement {
                       {canViewReports && (
                         <Link to="/informes" className="hover:underline">
                           Informes académicos
+                        </Link>
+                      )}
+                      {canIssueBulletins && (
+                        <Link to="/boletines" className="hover:underline">
+                          Emitir boletines
                         </Link>
                       )}
                     </nav>
