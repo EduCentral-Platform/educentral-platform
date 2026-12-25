@@ -422,6 +422,11 @@ export function HomePage(): ReactElement {
                           Planificar sesiones
                         </Link>
                       )}
+                      {canViewSessions && (
+                        <Link to="/agenda" className="hover:underline">
+                          Agenda semanal
+                        </Link>
+                      )}
                     </nav>
                   )}
 
