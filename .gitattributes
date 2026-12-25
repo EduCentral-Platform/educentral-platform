@@ -8,3 +8,4 @@
 
 uv.lock text eol=lf
 package-lock.json text eol=lf
+graphify-out/graph.json merge=graphify

@@ -103,4 +103,16 @@ it('usa solo permisos institucionales y evita priorizar módulos', () => {
       ],
     }),
   ).toBe('/')
+  expect(
+    destination({
+      ...profile,
+      effective_grants: [{ permission_code: 'institution.manage', scope: 'institution' }],
+    }),
+  ).toBe('/admin/institucion')
+  expect(
+    destination({
+      ...profile,
+      effective_grants: [{ permission_code: 'institution.read', scope: 'institution' }],
+    }),
+  ).toBe('/')
 })

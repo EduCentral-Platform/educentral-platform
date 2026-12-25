@@ -34,6 +34,13 @@ const routes: RouteObject[] = [
     },
   },
   {
+    path: '/admin/institucion',
+    lazy: async () => {
+      const { OrganizationPage } = await import('./features/organization/OrganizationPage')
+      return { Component: OrganizationPage }
+    },
+  },
+  {
     path: '/agenda',
     lazy: async () => ({
       Component: (await import('./features/calendar/CalendarPage')).CalendarPage,
@@ -55,11 +62,15 @@ const routes: RouteObject[] = [
   },
   {
     path: '/',
-    element: <Layout />,
-    children: [
-      { index: true, element: <HomePage /> },
-      { path: '*', element: <NotFoundPage /> },
-    ],
+    element: <HomePage />,
+  },
+  {
+    path: '*',
+    element: (
+      <Layout>
+        <NotFoundPage />
+      </Layout>
+    ),
   },
 ]
 
