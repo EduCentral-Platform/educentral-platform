@@ -70,7 +70,10 @@ def capture(page, name):
 
 
 with sync_playwright() as p:
-    browser = p.chromium.launch(channel="chrome")
+    chrome = getenv("EDU_CHROME")
+    browser = (
+        p.chromium.launch(executable_path=chrome) if chrome else p.chromium.launch(channel="chrome")
+    )
     page = browser.new_page()
     page.set_default_timeout(4000)
     page.route("**/api/v1/**", intercept)
