@@ -220,10 +220,15 @@ const serviceLabel = {
 export function HomePage(): ReactElement {
   const health = useHealthQuery()
   const { profile, access } = useUsersSession()
-  const panel = panelPath(access)
-  const hasAdminAccess = Boolean(
-    access?.roles || access?.users || access?.assignmentsRead || access?.institutionRead,
-  )
+  const canViewCatalog = access?.catalogRead
+  const primaryPanel = panelPath(access)
+  const panel =
+    primaryPanel !== '/login'
+      ? primaryPanel
+      : canViewCatalog
+        ? '/admin/configuracion-academica'
+        : '/login'
+  const hasAdminAccess = panel !== '/login'
   const apiStatus = health.isSuccess
     ? serviceLabel.success
     : health.isError
@@ -412,6 +417,11 @@ export function HomePage(): ReactElement {
                       {access?.institutionRead && (
                         <Link to="/admin/institucion" className="hover:underline">
                           Configurar institución
+                        </Link>
+                      )}
+                      {canViewCatalog && (
+                        <Link to="/admin/configuracion-academica" className="hover:underline">
+                          Configuración académica
                         </Link>
                       )}
                     </nav>
