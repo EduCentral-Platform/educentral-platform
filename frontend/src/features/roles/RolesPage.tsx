@@ -45,6 +45,7 @@ export function RolesPage() {
               Roles
             </Link>
             {access?.users && <Link to="/admin/usuarios">Usuarios</Link>}
+            {access?.institutionRead && <Link to="/admin/institucion">Institución</Link>}
           </nav>
           {profile && (
             <>
