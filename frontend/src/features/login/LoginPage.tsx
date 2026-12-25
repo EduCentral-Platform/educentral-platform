@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react'
 
-import { Navigate } from 'react-router'
+import { Link, Navigate } from 'react-router'
 import { useUsersSession } from '../users/useUsersSession'
 import { destination } from './login'
 import logo from '../../assets/educentral.svg'
@@ -35,10 +35,16 @@ export function LoginPage(): ReactElement {
     <main className="login-screen">
       <div className="login-page">
         <section className="login-content">
-          <header className="flex items-center gap-[9px] text-[21px] font-bold tracking-[-0.03em]">
-            <img src={logo} width="34" height="34" alt="" />
-            EduCentral
-          </header>
+          <div className="login-header">
+            <Link to="/" className="login-brand" aria-label="EduCentral, ir a la landing">
+              <img src={logo} width="34" height="34" alt="" />
+              <span>EduCentral</span>
+            </Link>
+            <Link to="/" className="login-home-button">
+              <span aria-hidden="true">←</span>
+              <span>Volver a la landing</span>
+            </Link>
+          </div>
           {session.isPending ? <p role="status">Verificando sesión…</p> : <LoginForm />}
         </section>
         <AcademicPanel />
