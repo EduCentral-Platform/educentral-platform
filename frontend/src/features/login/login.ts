@@ -28,8 +28,10 @@ export const loginErrors = {
 }
 
 export function destination(profile: Session) {
-  const { users, roles } = accessFor(profile)
-  return users && !roles ? '/admin/usuarios' : '/'
+  const { users, roles, institutionManage } = accessFor(profile)
+  if (users && !roles) return '/admin/usuarios'
+  if (institutionManage && !users && !roles) return '/admin/institucion'
+  return '/'
 }
 
 const csrfSchema = z.object({ csrf_token: z.string().min(32) })
