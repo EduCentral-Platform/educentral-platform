@@ -223,9 +223,16 @@ export function HomePage(): ReactElement {
   const canViewSessions = profile?.effective_grants.some(
     (g) => g.permission_code === 'sessions.read',
   )
+  const canViewGrades = profile?.effective_grants.some((g) => g.permission_code === 'grades.read')
   const primaryPanel = panelPath(access)
   const panel =
-    primaryPanel !== '/login' ? primaryPanel : canViewSessions ? '/admin/sesiones' : '/login'
+    primaryPanel !== '/login'
+      ? primaryPanel
+      : canViewSessions
+        ? '/admin/sesiones'
+        : canViewGrades
+          ? '/docente/notas'
+          : '/login'
   const hasAdminAccess = panel !== '/login'
   const apiStatus = health.isSuccess
     ? serviceLabel.success
@@ -420,6 +427,11 @@ export function HomePage(): ReactElement {
                       {canViewSessions && (
                         <Link to="/admin/sesiones" className="hover:underline">
                           Planificar sesiones
+                        </Link>
+                      )}
+                      {canViewGrades && (
+                        <Link to="/docente/notas" className="hover:underline">
+                          Registrar notas
                         </Link>
                       )}
                     </nav>
