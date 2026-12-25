@@ -1,0 +1,200 @@
+.roles-screen {
+  & header > div {
+    gap: clamp(16px, 4vw, 56px);
+  }
+  & .role-tools,
+  & .role-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  & .role-tools {
+    margin-block: 12px 28px;
+  }
+  & .role-actions {
+    justify-content: flex-end;
+  }
+  & .role-actions a,
+  & .back,
+  & .create {
+    display: inline-flex;
+    align-items: center;
+    min-height: 46px;
+    color: var(--navy);
+  }
+  & .create {
+    background: var(--navy);
+    color: white;
+    border-radius: 8px;
+    padding: 12px 24px;
+    justify-content: center;
+    gap: 12px;
+  }
+  & .create:before {
+    content: '+';
+    font-size: 1.3rem;
+    line-height: 1;
+  }
+  & .role-filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 18px;
+    background: #f5f6fa;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+  }
+  & .role-row {
+    display: grid;
+    grid-template-columns: 1fr 96px minmax(360px, auto);
+    align-items: center;
+    gap: 16px;
+    padding: 20px 4px;
+    border-bottom: 1px solid var(--line);
+  }
+  & small,
+  & #name-help {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--muted);
+    letter-spacing: 0;
+    margin-top: 5px;
+  }
+  & #name-help[role='alert'] {
+    color: #a4322b;
+  }
+  & .badge {
+    border-radius: 24px;
+    padding: 5px 12px;
+    font-size: 0.85rem;
+    background: #eee;
+    width: fit-content;
+  }
+  & .active {
+    background: #e2f5ed;
+    color: #165a43;
+  }
+  & .role-note {
+    margin-top: 24px;
+  }
+  & .matrix-head,
+  & .matrix-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) repeat(4, minmax(108px, 13%));
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  & .matrix-head {
+    background: var(--navy);
+    color: white;
+    border-radius: 10px 10px 0 0;
+    font-size: 0.875rem;
+    text-align: center;
+  }
+  & .matrix-head span:first-child {
+    text-align: left;
+  }
+  & .matrix-row label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+  }
+  & .matrix-row label:has(input:enabled) {
+    cursor: pointer;
+  }
+  & .matrix-row:focus-within {
+    background: #f5f6fa;
+  }
+  & .scope-name {
+    display: none;
+  }
+  & form {
+    margin-top: 28px;
+  }
+  & form .role-tools {
+    margin-bottom: 0;
+  }
+  & form > label {
+    max-width: 540px;
+  }
+  & [role='alert'] {
+    padding-block: 12px;
+  }
+  @media (max-width: 900px) {
+    & header > div {
+      flex-wrap: wrap;
+      padding-block: 12px;
+      gap: 8px 16px;
+    }
+    & header nav {
+      display: flex;
+      order: 4;
+      width: 100%;
+      gap: 16px;
+    }
+    & header nav a {
+      padding: 12px 4px;
+    }
+    & .role-row {
+      grid-template-columns: 1fr auto;
+    }
+    & .role-row .role-actions {
+      grid-column: 1/-1;
+      justify-content: start;
+    }
+    & .role-filters {
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 14px;
+    }
+    & .role-filters label:first-child {
+      grid-column: 1/-1;
+    }
+    & .matrix-head {
+      display: none;
+    }
+    & .matrix-row {
+      grid-template-columns: 1fr 1fr;
+      padding: 14px 0;
+    }
+    & .matrix-row > div {
+      grid-column: 1/-1;
+      margin-bottom: 10px;
+    }
+    & .matrix-row label {
+      justify-content: start;
+    }
+    & .scope-name {
+      display: inline;
+    }
+  }
+  @media (max-width: 560px) {
+    & .profile {
+      display: none;
+    }
+    & header > div {
+      justify-content: space-between;
+    }
+    & .role-tools > * {
+      width: 100%;
+    }
+    & .role-actions {
+      gap: 8px 14px;
+    }
+    & .role-actions button {
+      padding-inline: 12px;
+    }
+    & .role-filters label {
+      min-width: 0;
+    }
+    & .role-filters select {
+      padding-inline: 6px;
+    }
+  }
+}

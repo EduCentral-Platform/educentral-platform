@@ -37,6 +37,7 @@ frontend/coverage/
 
 # Estado local de Graphify
 graphify-out/cache/
+graphify-out/.*
 graphify-out/.graphify*
 
 # Private uploaded assets in local dev

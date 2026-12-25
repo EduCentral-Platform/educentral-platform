@@ -1,8 +1,7 @@
-import type { ReactElement } from 'react'
+import type { ReactElement, ReactNode } from 'react'
 import { Link, NavLink, Outlet } from 'react-router'
 import { useUsersSession } from '../features/users/useUsersSession'
 import { LogoutButton } from '../features/login/LogoutButton'
-import { RolesPanel } from '../RolesPanel'
 
 type NavItem = {
   to: string
@@ -15,8 +14,8 @@ const navItems: readonly NavItem[] = [
   { to: '/login', label: 'Iniciar sesión', end: false },
 ]
 
-export function Layout(): ReactElement {
-  const { profile, access } = useUsersSession()
+export function Layout({ children }: { children?: ReactNode } = {}): ReactElement {
+  const { profile } = useUsersSession()
   return (
     <div className="flex min-h-screen flex-col bg-slate-950 text-slate-100">
       <header className="border-b border-slate-800/80 bg-slate-950/90 backdrop-blur">
@@ -51,14 +50,7 @@ export function Layout(): ReactElement {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-4xl flex-1 px-6 py-10">
-        <Outlet />
-        <div className="mt-8">
-          {profile && access?.roles && (
-            <RolesPanel key={profile.user_id + String(profile.active_institution_id)} />
-          )}
-        </div>
-      </main>
+      <main className="mx-auto w-full max-w-4xl flex-1 px-6 py-10">{children ?? <Outlet />}</main>
 
       <footer className="border-t border-slate-900 px-6 py-6">
         <p className="mx-auto max-w-4xl text-sm text-slate-500">

@@ -51,6 +51,8 @@ export function accessFor(session: Session) {
     assignmentsRead: allows('assignments.read') || allows('assignments.manage'),
     assignmentsManage: allows('assignments.manage'),
     catalogRead: allows('catalog.read'),
+    institutionRead: allows('institution.read') || allows('institution.manage'),
+    institutionManage: allows('institution.manage'),
   }
 }
 
@@ -64,15 +66,12 @@ export const memberSchema = z.object({
   role_ids: z.array(id),
 })
 export type Member = z.infer<typeof memberSchema>
-const roleSchema = z.object({ id, name: z.string(), status })
-export type Role = z.infer<typeof roleSchema>
 const page = z.object({
   limit: z.int().positive(),
   offset: z.int().nonnegative(),
   total: z.int().nonnegative(),
 })
 export const membersSchema = page.extend({ items: z.array(memberSchema) })
-export const rolesSchema = page.extend({ items: z.array(roleSchema) })
 export const selectionSchema = z
   .array(id)
   .max(100, 'Selecciona como máximo 100 roles.')

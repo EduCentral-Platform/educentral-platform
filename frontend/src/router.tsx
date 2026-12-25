@@ -5,6 +5,15 @@ import { NotFoundPage } from './components/NotFoundPage'
 import { HomePage } from './features/home/HomePage'
 
 const routes: RouteObject[] = [
+  ...[
+    '/admin/roles',
+    '/admin/roles/nuevo',
+    '/admin/roles/:roleId',
+    '/admin/roles/:roleId/editar',
+  ].map((path) => ({
+    path,
+    lazy: async () => ({ Component: (await import('./features/roles/RolesPage')).RolesPage }),
+  })),
   {
     path: '/docente/sesiones/:sessionId/asistencia/revision',
     lazy: async () => ({
@@ -16,6 +25,13 @@ const routes: RouteObject[] = [
     lazy: async () => {
       const { UsersPage } = await import('./features/users/UsersPage')
       return { Component: UsersPage }
+    },
+  },
+  {
+    path: '/admin/institucion',
+    lazy: async () => {
+      const { OrganizationPage } = await import('./features/organization/OrganizationPage')
+      return { Component: OrganizationPage }
     },
   },
   {
@@ -34,11 +50,15 @@ const routes: RouteObject[] = [
   },
   {
     path: '/',
-    element: <Layout />,
-    children: [
-      { index: true, element: <HomePage /> },
-      { path: '*', element: <NotFoundPage /> },
-    ],
+    element: <HomePage />,
+  },
+  {
+    path: '*',
+    element: (
+      <Layout>
+        <NotFoundPage />
+      </Layout>
+    ),
   },
 ]
 
