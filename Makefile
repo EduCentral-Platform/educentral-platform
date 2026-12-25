@@ -1,4 +1,4 @@
-.PHONY: install lint format test build
+.PHONY: install lint format test build graph docker-up docker-down
 
 install:
 	cd backend && uv sync
@@ -18,3 +18,12 @@ test:
 
 build:
 	cd frontend && npm run build
+
+graph:
+	PYTHONHASHSEED=0 uv run --project backend graphify update .
+
+docker-up:
+	docker compose up --build --wait --wait-timeout 180
+
+docker-down:
+	docker compose down

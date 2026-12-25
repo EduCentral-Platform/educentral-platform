@@ -181,6 +181,7 @@ export function UsersPage() {
               Usuarios
             </Link>
             {access?.roles && <Link to="/admin/roles">Roles</Link>}
+            {access?.institutionRead && <Link to="/admin/institucion">Institución</Link>}
             {profile && <LogoutButton token={profile.csrf_token} />}
           </nav>
           {profile && <span className="profile">{profile.full_name}</span>}
