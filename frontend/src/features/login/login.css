@@ -30,6 +30,45 @@
   max-width: 418px;
   margin-inline: auto;
 }
+.login-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.login-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #111;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-decoration: none;
+}
+.login-home-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  margin-left: auto;
+  border: 1px solid var(--accent);
+  border-radius: 7px;
+  background: #171717;
+  padding: 10px 14px;
+  color: white;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 18px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 120ms ease;
+}
+.login-home-button:hover {
+  background: var(--accent);
+}
 .login-page .caption {
   font:
     500 11px/16px ui-monospace,
