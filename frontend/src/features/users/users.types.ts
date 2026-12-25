@@ -76,3 +76,12 @@ export const selectionSchema = z
   .array(id)
   .max(100, 'Selecciona como máximo 100 roles.')
   .refine((ids) => new Set(ids).size === ids.length, 'Hay roles repetidos.')
+
+export function filterMembers(items: Member[], search: string, status: string) {
+  const needle = search.trim().toLocaleLowerCase('es')
+  return items.filter(
+    (m) =>
+      (!status || m.status === status) &&
+      [m.full_name, m.email].some((value) => value.toLocaleLowerCase('es').includes(needle)),
+  )
+}
