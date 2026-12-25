@@ -83,11 +83,11 @@ function Planner({ profile, scope }: { profile: Session; scope: string }) {
           <form onSubmit={(e) => void handleSubmit((v) => action.mutate(v))(e)}>
             <fieldset
               disabled={action.isPending || !!target}
-              className="flex flex-wrap items-end gap-4"
+              className="flex min-w-0 flex-wrap items-end gap-4"
             >
-              <label>
+              <label className="min-w-0 max-w-full">
                 Asignación
-                <select required {...register('assignment_id')}>
+                <select className="min-w-0 w-full" required {...register('assignment_id')}>
                   <option value="">
                     {courses.isPending ? 'Cargando…' : 'Selecciona una asignación'}
                   </option>
