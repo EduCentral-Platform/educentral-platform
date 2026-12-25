@@ -11,6 +11,10 @@ const routes: RouteObject[] = [
       Component: (await import('./features/sessions/SessionsPage')).SessionsPage,
     }),
   },
+  {
+    path: '/admin/cierres',
+    lazy: async () => ({ Component: (await import('./features/periods/PeriodsPage')).PeriodsPage }),
+  },
   ...[
     '/admin/roles',
     '/admin/roles/nuevo',
