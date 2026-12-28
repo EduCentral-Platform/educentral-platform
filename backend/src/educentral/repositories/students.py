@@ -58,7 +58,7 @@ class StudentRepository:
         LEFT JOIN enrollments e ON e.student_id=s.id AND e.institution_id=s.institution_id
           AND s.status='active' AND e.status='active' AND e.start_date<=current_date
           AND (e.end_date IS NULL OR e.end_date>=current_date)
-        LEFT JOIN student_groups g ON g.id=e.group_id AND g.institution_id=s.institution_id
+        LEFT JOIN groups g ON g.id=e.group_id AND g.institution_id=s.institution_id
           AND g.status='active'
         WHERE s.institution_id=:tenant ORDER BY s.last_name,s.first_name,s.external_id
         """,
@@ -78,7 +78,7 @@ class StudentRepository:
 
     def details(self, sid):
         student = self.student(sid)
-        groups = self.query("""SELECT id,name,status FROM student_groups
+        groups = self.query("""SELECT id,name,status FROM groups
                              WHERE institution_id=:tenant
                              ORDER BY name""").all()
         rows = self.query(
@@ -135,7 +135,7 @@ class StudentRepository:
 
     def check_group(self, gid: UUID):
         if not self.query(
-            """SELECT id FROM student_groups WHERE institution_id=:tenant
+            """SELECT id FROM groups WHERE institution_id=:tenant
             AND id=:gid AND status='active' FOR SHARE""",
             gid=gid,
         ).first():

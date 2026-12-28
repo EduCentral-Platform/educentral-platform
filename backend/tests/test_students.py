@@ -1,4 +1,4 @@
-from uuid import uuid4
+from uuid import NAMESPACE_URL, uuid4, uuid5
 
 import pytest
 from fastapi.testclient import TestClient
@@ -35,9 +35,42 @@ def db():
 
 def add_group(db, tenant, gid, name):
     set_tenant_context(db, tenant)
+    shift = db.execute(
+        text("SELECT id FROM shifts WHERE institution_id=:tenant ORDER BY id LIMIT 1"),
+        dict(tenant=tenant),
+    ).scalar_one()
+    year_id = uuid5(NAMESPACE_URL, f"test-year:{tenant}")
+    grade_id = uuid5(NAMESPACE_URL, f"test-grade:{tenant}")
     db.execute(
-        text("INSERT INTO student_groups(institution_id,id,name) VALUES (:tenant,:gid,:name)"),
-        dict(tenant=tenant, gid=gid, name=name),
+        text(
+            """INSERT INTO academic_years
+            (institution_id,id,year,start_date,end_date)
+            VALUES (:tenant,:id,1900,'1900-01-01','9999-12-31')
+            ON CONFLICT DO NOTHING"""
+        ),
+        dict(tenant=tenant, id=year_id),
+    )
+    db.execute(
+        text(
+            """INSERT INTO grade_levels(institution_id,id,name,order_index)
+            VALUES (:tenant,:id,'Grado base',0) ON CONFLICT DO NOTHING"""
+        ),
+        dict(tenant=tenant, id=grade_id),
+    )
+    db.execute(
+        text(
+            """INSERT INTO groups
+            (institution_id,id,name,academic_year_id,shift_id,grade_level_id)
+            VALUES (:tenant,:gid,:name,:year_id,:shift,:grade_id)"""
+        ),
+        dict(
+            tenant=tenant,
+            gid=gid,
+            name=name,
+            year_id=year_id,
+            shift=shift,
+            grade_id=grade_id,
+        ),
     )
 
 

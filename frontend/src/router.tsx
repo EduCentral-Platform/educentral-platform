@@ -15,6 +15,13 @@ const routes: RouteObject[] = [
     lazy: async () => ({ Component: (await import('./features/roles/RolesPage')).RolesPage }),
   })),
   {
+    path: '/admin/configuracion-academica',
+    lazy: async () => {
+      const { AcademicPage } = await import('./features/academic/AcademicPage')
+      return { Component: AcademicPage }
+    },
+  },
+  {
     path: '/docente/sesiones/:sessionId/asistencia/revision',
     lazy: async () => ({
       Component: (await import('./features/attendance/AttendanceReviewPage')).AttendanceReviewPage,

@@ -144,3 +144,13 @@ it('habilita la configuración institucional con permisos de lectura o gestión'
   )
   expect(screen.queryByRole('link', { name: 'Gestionar usuarios' })).toBeNull()
 })
+
+it('enlaza la configuración académica cuando hay permiso de lectura de catálogos', async () => {
+  mount(session(['catalog.read']))
+
+  const link = await screen.findByRole('link', { name: 'Configuración académica' })
+  expect(link.getAttribute('href')).toBe('/admin/configuracion-academica')
+  expect(screen.getByRole('link', { name: 'Abrir panel de rectoría' }).getAttribute('href')).toBe(
+    '/admin/configuracion-academica',
+  )
+})

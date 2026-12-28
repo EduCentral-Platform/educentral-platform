@@ -137,6 +137,7 @@ function panelPath(access: Access | undefined): string {
   if (access.users) return '/admin/usuarios'
   if (access.assignmentsRead) return '/admin/asignaciones'
   if (access.institutionRead) return '/admin/institucion'
+  if (access.catalogRead) return '/admin/configuracion-academica'
   return '/login'
 }
 
@@ -221,9 +222,7 @@ export function HomePage(): ReactElement {
   const health = useHealthQuery()
   const { profile, access } = useUsersSession()
   const panel = panelPath(access)
-  const hasAdminAccess = Boolean(
-    access?.roles || access?.users || access?.assignmentsRead || access?.institutionRead,
-  )
+  const hasAdminAccess = panel !== '/login'
   const apiStatus = health.isSuccess
     ? serviceLabel.success
     : health.isError
@@ -412,6 +411,11 @@ export function HomePage(): ReactElement {
                       {access?.institutionRead && (
                         <Link to="/admin/institucion" className="hover:underline">
                           Configurar institución
+                        </Link>
+                      )}
+                      {access?.catalogRead && (
+                        <Link to="/admin/configuracion-academica" className="hover:underline">
+                          Configuración académica
                         </Link>
                       )}
                     </nav>
