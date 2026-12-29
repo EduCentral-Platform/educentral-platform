@@ -3,6 +3,7 @@
 from fastapi import FastAPI
 
 from educentral import __version__
+from educentral.api.routes.academics import router as academics_router
 from educentral.api.routes.auth import router as auth_router
 from educentral.api.routes.health import router as health_router
 from educentral.api.routes.organization import router as organization_router
@@ -37,6 +38,7 @@ def create_app(app_settings: Settings | None = None) -> FastAPI:
     app.include_router(auth_router, prefix="/api/v1")
     app.include_router(roles_router, prefix="/api/v1")
     app.include_router(organization_router, prefix="/api/v1")
+    app.include_router(academics_router, prefix="/api/v1")
     app.include_router(students_router, prefix="/api/v1")
     return app
 

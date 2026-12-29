@@ -24,16 +24,6 @@ class InstitutionalRecord:
     status: Mapped[str] = mapped_column(Text, server_default="active")
 
 
-class StudentGroup(InstitutionalRecord, Base):
-    __tablename__ = "student_groups"
-    name: Mapped[str] = mapped_column(Text)
-    __table_args__ = (
-        UniqueConstraint("institution_id", "id"),
-        CheckConstraint("btrim(name)<>''", name="name"),
-        CheckConstraint("status in ('active','inactive')", name="status"),
-    )
-
-
 class Student(InstitutionalRecord, Base):
     __tablename__ = "students"
     external_id: Mapped[str] = mapped_column(Text)
@@ -70,7 +60,7 @@ class Enrollment(EnrollmentFields, InstitutionalRecord, Base):
             ["institution_id", "student_id"], ["students.institution_id", "students.id"]
         ),
         ForeignKeyConstraint(
-            ["institution_id", "group_id"], ["student_groups.institution_id", "student_groups.id"]
+            ["institution_id", "group_id"], ["groups.institution_id", "groups.id"]
         ),
         UniqueConstraint("institution_id", "id", name="uq_enrollments_identity"),
         CheckConstraint("status='active' OR end_date IS NOT NULL", name="closed"),
@@ -92,7 +82,7 @@ class EnrollmentHistory(EnrollmentFields, Base):
             ["enrollments.institution_id", "enrollments.student_id", "enrollments.id"],
         ),
         ForeignKeyConstraint(
-            ["institution_id", "group_id"], ["student_groups.institution_id", "student_groups.id"]
+            ["institution_id", "group_id"], ["groups.institution_id", "groups.id"]
         ),
         Index("ix_edu19_timeline", "institution_id", "student_id", "changed_at", "history_id"),
     )
